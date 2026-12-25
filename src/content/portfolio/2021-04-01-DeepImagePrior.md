@@ -1,5 +1,6 @@
 ---
 title: "Deep Image Prior"
+kind: explainer
 date: 2021-04-01
 kaggle: "https://www.kaggle.com/ameroyer/deep-image-prior-and-deep-decoder-in-keras"
 languages: [python, keras]

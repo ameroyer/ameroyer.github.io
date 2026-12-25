@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Heading from './Heading.astro';
+import Place from './Place.astro';
+import Skills from './Skills.astro';
+
+// Papers are listed as [label, start of the file name in src/content/publications], or [label, full link]
+const work = [
+  { when: '2024 – now', what: 'Research Scientist', where: 'Kyutai Labs, Paris', logo: 'kyutai', text: 'Open science AI lab. <strong>Multimodal foundation models</strong> across vision, speech and text.',
+    papers: [['MIRAGE', '2026_mirage'], ['Beyond Pixels', '2026_beyond'], ['AURA', '2026_aura'], ['MIRA', '2026_multi'], ['CASA', '2025_casa'], ['MoshiVis', '2025_vision'], ['Moshi', '2024_moshi']] },
+  { when: '2021 – 2024', what: 'Deep Learning Research Engineer', where: 'Qualcomm AI Research, Amsterdam', logo: 'qualcomm', text: '<strong>Neural network efficiency</strong>: conditional compute, dynamic sparsity, mixture-of-experts.',
+    papers: [['Multi-Task Balancing', '2023_pbt'], ['MSViT', '2023_msvit'], ['Single-gated MoE', '2022_sgmoe'], ['InterroGate', '2024_interrogate'], ['LLM-to-SLM', '2024_think']] },
+];
+const education = [
+  { when: '2015 – 2020', what: 'PhD, Machine Learning & Computer Vision', where: 'IST Austria, Klosterneuburg', logo: 'ista', text: 'Supervised by Prof. Christoph Lampert. <strong>Domain adaptation, object detection, transfer learning.</strong>',
+    papers: [['Flex-tuning', '2020_flex'], ['Grouped instances', '2020_odgi'], ['Multi-environment MDPs', '2020_memdps'], ['Image colorization', '2017_prob']] },
+  { when: '2012 – 2015', what: 'Masters and Bachelors in Computer Science', where: 'ENS Rennes', logo: 'ens', text: 'Specialization in Machine Learning and Computer Science.', papers: [] },
+];
+const internships = [
+  { when: '2020', what: 'Google Brain, Zürich', logo: 'google', text: '<strong>Knowledge distillation</strong> for large neural networks, with Lucas Beyer and Alexander Kolesnikov.', papers: [['Knowledge Distillation: A good teacher is patient and consistent', '2022_good']] },
+  { when: '2017', what: 'Google Brain, London', logo: 'google', text: '<strong>Image-to-image translation</strong>, GANs and domain adaptation, with Konstantinos Bousmalis and Stephan Gouws.', papers: [['XGAN', '2018_xgan']] },
+  { when: '2015', what: 'Inria, Rennes', logo: 'inria', text: '<strong>Unsupervised clustering</strong> for text and audio, with Vincent Claveau and Guillaume Gravier.', papers: [['Audio word similarity', '2016_audio'], ['Master thesis', 'https://inria.hal.science/hal-01285965']] },
+  { when: '2014', what: 'IST Austria, Klosterneuburg', logo: 'ista', text: '<strong>Adapting classifiers</strong> to unknown test distributions, with Prof. Christoph Lampert.', papers: [['Classifier adaptation', '2015_classifier']] },
+  { when: '2013', what: 'Inria, Rennes', logo: 'inria', text: '<strong>Video retrieval</strong> using circular Fourier transforms, with Hervé Jégou and Teddy Furon.', papers: [['Event Retrieval in Large Video Databases', '2013_event']] },
+];
+const groups = [['Work', work], ['Education', education], ['Research internships', internships]] as const;
+
+const pubs = await getCollection('publications');
+const paper = (start: string) => {
+  if (start.startsWith('https://')) return { paperurl: start, title: undefined };
+  const p = pubs.find((x) => x.id.startsWith(start));
+  if (!p) throw new Error(`CV: no paper file starts with ${start}`);
+  return p.data;
+};
+---
+<section id="cv" class="band wrap">
+  <div class="head">
+    <Heading id="cv">CV</Heading>
+    <a href="/files/Royer_Amelie_CV.pdf">Download as PDF</a>
+  </div>
+  <div class="cols">
+    {groups.map(([name, rows]) => (
+      <div class="group">
+        <h3>{name}</h3>
+        <ol>
+          {rows.map((r) => (
+            <li>
+              <Place logo={r.logo} />
+              <div>
+                <p class="when">{r.when}</p>
+                <h4>{r.what}</h4>
+                {'where' in r && <p>{r.where}</p>}
+                <p class="text" set:html={r.text} />
+                {r.papers.length > 0 && <p class="papers">{r.papers.map(([label, start]) => <a href={paper(start).paperurl} title={paper(start).title}>{label}</a>)}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <div class="group">
+      <h3>Skills</h3>
+      <Skills />
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 32px; margin-bottom: 44px; }
+  .cols { display: grid; gap: 64px; }
+  h3 { font: 400 1.7rem/1.2 var(--display); margin: 0 0 24px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
+  ol li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: start; }
+  p { margin: 0; }
+  .when { color: var(--rose); font-weight: 600; }
+  h4 { font: 600 1.15rem/1.35 var(--body); margin: 0; }
+  .text { max-width: 72ch; color: var(--muted); margin-top: 4px; }
+  .text :global(strong) { color: var(--ink); font-weight: 600; }
+  .papers { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 6px; }
+  .papers a { text-decoration: none; }
+  @media (max-width: 480px) { ol li { gap: 14px; } }
+</style>

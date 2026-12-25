@@ -1,0 +1,106 @@
+---
+// Each entry is [name, level, [smaller skills]]. The level, from 1 to 5, is the number of filled petals;
+// 0 is for a plain group name, shown with a dot. Smaller skills are [name, level].
+type Entry = [string, number, [string, number][]?];
+const cards: { name: string; entries: Entry[] }[] = [
+  { name: 'Research', entries: [
+    ['Multimodal models', 0, [['Vision-language', 5], ['Speech-text', 3]]],
+    ['Generative models', 0, [['World models', 4]]],
+    ['Efficient deep learning', 0, [['Mixture-of-experts', 3], ['Distillation', 4]]],
+  ] },
+  { name: 'Programming', entries: [
+    ['Python', 5],
+    ['Deep learning libraries', 0, [['PyTorch', 5], ['JAX', 3], ['TensorFlow', 2]]],
+    ['LLM agents', 0, [['Claude Code plugins', 4], ['MCP servers', 3]]],
+  ] },
+  { name: 'Infrastructure', entries: [
+    ['Cluster management', 0, [['Monitoring tools', 4], ['Fair-share scheduling', 3]]],
+    ['Large-scale training', 0, [['SLURM', 4], ['Ray', 2]]],
+    ['Experiments management', 0, [['Git', 4], ['Docker', 3], ['MLflow', 2]]],
+  ] },
+  { name: 'Visuals and writing', entries: [
+    ['Plots and demos', 0, [['Matplotlib', 5], ['Streamlit', 4]]],
+    ['Scientific writing', 0, [['LaTeX', 5], ['Obsidian', 3]]],
+  ] },
+  { name: 'Languages', entries: [['French', 5], ['English', 4], ['German', 3], ['Dutch', 1]] },
+];
+const notes: Record<string, string> = { French: 'native', English: 'fluent', German: 'advanced', Dutch: 'beginner' };
+
+const star = (x: number, y: number, r: number) => {
+  const q = r * 0.11;
+  return `<path class="fill" d="M${x} ${y - r}Q${x + q} ${y - q} ${x + r} ${y}Q${x + q} ${y + q} ${x} ${y + r}Q${x - q} ${y + q} ${x - r} ${y}Q${x - q} ${y - q} ${x} ${y - r}Z"/>`;
+};
+const turn = (step: number, part: (angle: number) => string) => Array.from({ length: 360 / step }, (_, i) => part(i * step)).join('');
+
+const petal = 'M0 -1.2C-5 -3.8 -7.4 -9.6 -2.4 -13L0 -9.6L2.4 -13C7.4 -9.6 5 -3.8 0 -1.2Z';
+const blossom = (level: number) => turn(72, (a) => `<path${a / 72 < level ? ' class="full"' : ''} d="${petal}" transform="rotate(${a})"/>`);
+const wing = '<path d="M30 -9C44 -25 62 -28 79 -24C76 -16 70 -12 62 -11C67 -10 70 -9 71 -7C66 0 59 3 52 3C56 4 58 5 58 7C51 14 38 13 30 8"/>';
+const twinkle = star(6, 6, 6);
+---
+<p class="legend">
+  <svg class="blossom" viewBox="-14 -14 28 28" aria-hidden="true" set:html={blossom(3)} />
+  The more petals, the more experience.
+</p>
+<div class="skills">
+  {cards.map(({ name, entries }) => (
+    <article>
+      <h4>
+        <svg class="wing left" viewBox="29 -29 52 44" aria-hidden="true" set:html={wing} />
+        <svg class="twinkle" viewBox="0 0 12 12" aria-hidden="true" set:html={twinkle} />
+        {name}
+        <svg class="twinkle" viewBox="0 0 12 12" aria-hidden="true" set:html={twinkle} />
+        <svg class="wing" viewBox="29 -29 52 44" aria-hidden="true" set:html={wing} />
+      </h4>
+      <ul>
+        {entries.map(([entry, level, smaller = []]) => (
+          <li class="big">
+            {level > 0 && <svg class="blossom" viewBox="-14 -14 28 28" role="img" aria-label={`Level ${level} of 5:`} set:html={blossom(level)} />}
+            <b class:list={[!level && 'group']}>{entry}</b>{notes[entry] && <span class="note"> {notes[entry]}</span>}
+            {smaller.length > 0 && (
+              <ul>
+                {smaller.map(([skill, n]) => (
+                  <li class="small">
+                    <svg class="blossom" viewBox="-14 -14 28 28" role="img" aria-label={`Level ${n} of 5:`} set:html={blossom(n)} />
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</div>
+
+<style>
+  .legend { display: flex; align-items: center; gap: 10px; margin: -10px 0 26px; color: var(--muted); }
+  .legend .blossom { width: 24px; height: 24px; }
+  .skills {
+    --gold: color-mix(in srgb, var(--amber) 55%, var(--ground));
+    --twig: color-mix(in srgb, var(--rose) 48%, var(--ground));
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 28px; padding-top: 30px;
+  }
+  article { position: relative; box-sizing: border-box; width: calc((100% - 56px) / 3); min-width: min(100%, 320px); padding: 42px 34px 32px; border: 1px solid var(--gold); border-radius: 14px; }
+  h4 { position: absolute; z-index: 1; top: 0; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 9px; margin: 0; padding: 7px 14px 8px; white-space: nowrap; font: 400 1.3rem/1.25 var(--display); border: 1px solid var(--gold); border-radius: 12px; background: var(--ground); }
+  .twinkle { width: 11px; height: 11px; fill: var(--amber); }
+  .wing { position: absolute; left: 100%; top: 50%; width: 40px; height: 34px; margin-top: -22px; fill: var(--ground); stroke: var(--gold); stroke-width: 1.2; stroke-linejoin: round; }
+  .wing.left { left: auto; right: 100%; transform: scaleX(-1); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { position: relative; line-height: 33px; }
+  .big { padding-left: 38px; }
+  .big + .big { margin-top: 9px; }
+  .small { padding-left: 32px; }
+  b { font-weight: 600; }
+  .note { color: var(--muted); }
+  .group::before { content: ''; position: absolute; z-index: 1; left: 8px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--rose); }
+  .blossom { flex: none; stroke: color-mix(in srgb, var(--rose) 50%, var(--ground)); stroke-width: 1; fill: var(--ground); }
+  .blossom :global(.full) { fill: var(--rose); stroke: var(--ground); stroke-width: .8; }
+  li > .blossom { position: absolute; z-index: 1; width: 26px; height: 26px; }
+  .big > .blossom { left: 0; top: 3.5px; }
+  .small > .blossom { left: -6px; top: 3.5px; }
+  /* A curved twig to each smaller skill */
+  .small::before { content: ''; position: absolute; left: -26px; top: -29px; width: 26px; height: 46px; border: solid var(--twig); border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 13px; }
+  .small:first-child::before { top: -9px; height: 26px; }
+  @media (max-width: 760px) { article { width: 100%; } }
+</style>

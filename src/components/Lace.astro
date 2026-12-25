@@ -1,0 +1,18 @@
+---
+// Paper-cut lace along the bottom edge of a band. Colour: --lace, the ground it is cut into.
+const W = 72;
+const n = 40;
+const star = (x: number, y: number, r: number) =>
+  `M${x} ${y - r}Q${x + r * 0.15} ${y - r * 0.15} ${x + r} ${y}Q${x + r * 0.15} ${y + r * 0.15} ${x} ${y + r}Q${x - r * 0.15} ${y + r * 0.15} ${x - r} ${y}Q${x - r * 0.15} ${y - r * 0.15} ${x} ${y - r}Z`;
+const dot = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const units = Array.from({ length: n }, (_, i) => i * W);
+// Ground below the scallops, then the holes punched through the lace
+const edge = `M0 44V20` + units.map((x) => `Q${x + 4} 36 ${x + W / 2} 36T${x + W} 20`).join('') + `V44Z`;
+const holes = units.map((x) => star(x + W / 2, 20, 8) + dot(x + W / 2 - 15, 17, 2.2) + dot(x + W / 2 + 15, 17, 2.2) + dot(x, 7, 3)).join('');
+---
+<svg class="lace" width={W * n} height="44" viewBox={`0 0 ${W * n} 44`} aria-hidden="true">
+  <path d={edge + holes} />
+</svg>
+<style>
+  .lace { display: block; margin: 0 0 -1px 50%; transform: translateX(-50%); max-width: none; fill: var(--lace); }
+</style>

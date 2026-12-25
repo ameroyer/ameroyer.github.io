@@ -6,7 +6,8 @@ year: 2015
 selected: false
 authors: '<span class="first_author">Amélie Royer</span> and Christoph Lampert'
 venue: "Conference on Computer Vision and Pattern Recognition (CVPR)"
-teaser: "thumbs/pub/Stage_2014_thumb.jpg"
+short: "CVPR"
+teaser: "thumbs/papers/classifier_adaptation.webp"
 bibtex: |
   @InProceedings{Royer_2015_CVPR,
     author = {Royer, Amélie and Lampert, Christoph H.},

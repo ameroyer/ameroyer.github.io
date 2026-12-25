@@ -1,0 +1,70 @@
+---
+import { stickers, stickerSrc } from '../data/stickers';
+import { magic } from '../data/site';
+import Heading from './Heading.astro';
+import Lace from './Lace.astro';
+---
+<section id="stickers">
+  <div class="wrap band">
+    <div class="head">
+      <Heading id="stickers">Stickers</Heading>
+      <p>I also like to draw and print my stickers for my main projects. If you stumble upon me in a conference, you might get one :)</p>
+    </div>
+    <ul>
+      {stickers.map((s) => (
+        <li>
+          <div class="stage" data-sticker={s.id}>
+            <img src={stickerSrc(s.id)} width="900" height="900" alt={`${s.name} sticker`} loading="lazy" />
+          </div>
+          <a href={s.href}>{s.name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  {magic && <Lace />}
+</section>
+
+<style>
+  section { --ink: #f4f2f3; --muted: #b5b1b6; --rose: #f3a6c0; --link: #a5d4ec; --lace: var(--ground); background: var(--night); color: var(--ink); overflow: clip; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 48px; }
+  .head p { margin: 0; color: var(--muted); max-width: 52ch; }
+  ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  li { text-align: center; }
+  li a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .stage { position: relative; aspect-ratio: 1; }
+  .stage img { position: absolute; inset: 11%; width: 78%; height: auto; }
+  .stage :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  .stage :global(canvas:active) { cursor: grabbing; }
+  @media (max-width: 640px) {
+    ul { grid-template-columns: minmax(0, 1fr); }
+    .stage { width: min(100%, 320px); margin-inline: auto; }
+  }
+</style>
+
+<script>
+  import { FoilSticker } from '../scripts/foil';
+  import { stickers, stickerSrc } from '../data/stickers';
+
+  const shown = new Map<Element, FoilSticker>();
+
+  // 3D starts when a sticker comes near the screen and rests when it leaves; the flat picture is the fallback
+  const watch = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      let s = shown.get(target);
+      if (!s && isIntersecting) {
+        const i = stickers.findIndex((x) => x.id === (target as HTMLElement).dataset.sticker);
+        try {
+          s = new FoilSticker(target.querySelector('img')!, stickers[i].name, i * 1.7, stickers[i].back && stickerSrc(stickers[i].back));
+        } catch (err) {
+          console.warn('No 3D here, keeping the flat sticker:', err);
+          watch.unobserve(target);
+          continue;
+        }
+        shown.set(target, s);
+      }
+      if (isIntersecting) s?.start();
+      else s?.stop();
+    }
+  }, { rootMargin: '150px' });
+  document.querySelectorAll('[data-sticker]').forEach((el) => watch.observe(el));
+</script>

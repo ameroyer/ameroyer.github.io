@@ -1,0 +1,14 @@
+---
+// Section title with its gem
+import Gem from './Gem.astro';
+import { magic } from '../data/site';
+const { id } = Astro.props;
+---
+<h2>
+  {magic && <Gem id={id} />}
+  <slot />
+</h2>
+<style>
+  h2 { display: flex; align-items: center; gap: 0.32em; }
+  h2 :global(svg) { height: 1.25em; }
+</style>

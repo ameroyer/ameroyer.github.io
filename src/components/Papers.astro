@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import Heading from './Heading.astro';
+
+const all = await getCollection('publications');
+all.sort((a, b) => b.data.year - a.data.year || +(b.data.date ?? 0) - +(a.data.date ?? 0) || a.data.title.localeCompare(b.data.title));
+const papers = await Promise.all(all.map(async (p) => ({ ...p.data, Content: (await render(p)).Content })));
+const count = papers.filter((p) => p.selected).length;
+const links = (p: (typeof papers)[number]) =>
+  ([['Paper', p.paperurl], ['Project', p.project], ['Code', p.code], ['Demo', p.demo], ['Slides', p.slides], ['Poster', p.poster]] as const).filter(([, href]) => href);
+---
+<section id="papers" class="band wrap">
+  <div class="head">
+    <Heading id="papers">Papers</Heading>
+    <div class="filters" id="paper-filter" role="group" aria-label="Which papers to show">
+      <button type="button" data-show="selected" aria-pressed="false">Selected ({count})</button>
+      <button type="button" data-show="all" aria-pressed="true">All ({papers.length})</button>
+    </div>
+  </div>
+  <ol>
+    {papers.map((p) => (
+      <li data-selected={p.selected ? '' : undefined}>
+        <div class="thumb">{p.teaser && <img src={`/images/${p.teaser}`} alt="" loading="lazy" />}</div>
+        <div>
+          <h3><a href={p.paperurl}>{p.title}</a></h3>
+          <p class="authors" set:html={p.authors} />
+          <p class="venue" title={p.venue}>{p.short}{!p.short.includes(String(p.year)) && ` ${p.year}`}</p>
+          <details>
+            <summary>
+              <span class="toggle">Summary</span>
+              {links(p).map(([label, href]) => <a href={href}>{label}</a>)}
+            </summary>
+            <div class="abstract"><p.Content /></div>
+          </details>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 40px; margin-bottom: 44px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px; }
+  li { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .thumb { aspect-ratio: 16 / 10; background: #fff; border: 2px solid var(--frame); }
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  :global(html:not(.light)) .thumb img { filter: brightness(0.94); }
+  h3 { font: 600 1.2rem/1.35 var(--body); margin: 0; text-wrap: pretty; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  p { margin: 4px 0 0; }
+  .authors { color: var(--muted); font-size: 1rem; }
+  .venue { font-weight: 600; color: var(--rose); }
+  details { margin-top: 6px; }
+  summary { display: flex; flex-wrap: wrap; gap: 2px 20px; list-style: none; cursor: pointer; width: fit-content; }
+  summary::-webkit-details-marker { display: none; }
+  .toggle { color: var(--link); }
+  details[open] .toggle { color: var(--ink); }
+  summary a { text-decoration: none; }
+  .abstract { max-width: 68ch; color: var(--muted); }
+  .abstract :global(p) { margin: 10px 0 0; }
+  @media (max-width: 700px) {
+    ol { gap: 36px; }
+    li { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+    h3 { font-size: 1.1rem; }
+  }
+</style>
+
+<!-- Inline, so the list is filtered before first paint and links to later sections land right -->
+<script is:inline>
+  (function () {
+    const filter = document.getElementById('paper-filter');
+    const items = document.querySelectorAll('#papers li');
+    const show = (which) => {
+      filter.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === which)));
+      items.forEach((el) => (el.hidden = which === 'selected' && !('selected' in el.dataset)));
+    };
+    filter.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const change = () => show(b.dataset.show);
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(change);
+      else change();
+    });
+    show('selected');
+  })();
+</script>

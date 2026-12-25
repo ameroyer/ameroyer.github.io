@@ -7,8 +7,9 @@ year: 2020
 selected: false
 authors: 'Krishnendu Chatterjee, Martin Chmelík, Deep Karkhanis, Petr Novotný and <span class="first_author">Amélie Royer</span>'
 venue: "International Conference on Automated Planning and Scheduling (ICAPS)"
+short: "ICAPS"
 code: "https://github.com/ameroyer/ReCA"
-teaser: "thumbs/pub/memdp_thumb.png"
+teaser: "thumbs/papers/memdps.webp"
 bibtex: |
   @InProceedings{Chatterjee_2020_ICAPS,
     author = {Chatterjee, Krishnendu and Chmelík, Martin and Karkhanis, Deep and Novotný, Petr and Royer, Amélie},

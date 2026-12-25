@@ -7,7 +7,8 @@ year: 2023
 selected: true
 authors: '<span class="first_author">Amélie Royer</span>, Tijmen Blankevoort, Babak Ehteshami Bejnordi'
 venue: 'Conference on Neural Information Processing Systems (NeurIPS)'
-teaser: 'thumbs/pub/pbt_thumb.png'
+short: "NeurIPS"
+teaser: "thumbs/papers/scalarization.webp"
 bibtex: |
   @InProceedings{Royer_2023_NEURIPS,
     author    = {Royer, Amélie and Blankevoort, Tijmen and Ehteshami Bejnordi, Babak},

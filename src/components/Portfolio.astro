@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import Heading from './Heading.astro';
+
+const items = (await getCollection('portfolio')).sort((a, b) => +b.data.date - +a.data.date);
+const cards = items.map((it) => {
+  const d = it.data;
+  const page = it.body?.trim() ? `/portfolio/${it.slug}/` : undefined;
+  const links = [['Website', d.site], ['GitHub', d.github], ['Kaggle', d.kaggle], ['Colab', d.colab]].filter(([, h]) => h);
+  return { ...d, links, href: d.kind === 'tool' ? d.site ?? d.github ?? page : page ?? d.github };
+});
+const groups = [
+  { kind: 'tool', name: 'Tools', label: 'CuteAI', text: 'Things I built to make my days easier. The rule: a cute name, a cute look, or both.' },
+  { kind: 'explainer', name: 'Explainers', text: 'Notebooks and interactive pages that take one idea apart.' },
+  { kind: 'quest', name: 'Side Quests', text: 'Small detours, just for the fun of it.' },
+].map((g) => ({ ...g, cards: cards.filter((c) => c.kind === g.kind) }));
+---
+<section id="portfolio" class="band wrap">
+  <Heading id="portfolio">Portfolio</Heading>
+  {groups.map((g) => (
+    <div class="group">
+      <div class="head">
+        <div>
+          <h3 id={`${g.kind}-name`}>{g.name}{g.label && <span class="label">{g.label}</span>}</h3>
+          <p class="intro">{g.text}</p>
+        </div>
+        <div class="arrows" hidden>
+          {[['Previous', 'M15 4 7 12l8 8'], ['Next', 'M9 4l8 8-8 8']].map(([label, d]) => (
+            <button type="button" aria-label={`${label} ${g.name.toLowerCase()}`}>
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul aria-labelledby={`${g.kind}-name`}>
+        {g.cards.map((c) => (
+          <li>
+            <a class="pic" href={c.href} tabindex="-1" aria-hidden="true" style={c.tint && `background:${c.tint}`}>
+              {c.logo
+                ? <img class="logo" src={`/images/logos/${c.logo}.webp`} alt="" loading="lazy" />
+                : <img src={c.thumb} alt="" loading="lazy" />}
+            </a>
+            <h4><a href={c.href}>{c.title}</a></h4>
+            <p>{c.twitter_summary}</p>
+            {c.links.length > 0 && <p class="links">{c.links.map(([label, href]) => <a href={href}>{label}</a>)}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .group { margin-top: 48px; }
+  .group + .group { margin-top: 60px; }
+  .head { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+  h3 { display: flex; align-items: baseline; gap: 14px; font: 400 1.9rem/1.2 var(--display); margin: 0; }
+  .label { font: 600 1rem/1 var(--body); color: var(--rose); }
+  .intro { margin: 6px 0 0; color: var(--muted); }
+  /* One row per group. --n cards fit across it; the others are a swipe or an arrow away */
+  ul {
+    --n: 4; --gap: 26px;
+    list-style: none; margin: 22px 0 0; padding: 0;
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); gap: var(--gap);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  ul::-webkit-scrollbar { display: none; }
+  li { scroll-snap-align: start; }
+  .pic { display: grid; grid-template-rows: 100%; place-items: center; aspect-ratio: 4 / 3; background: #fff; border: 2px solid var(--frame); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .pic .logo { width: 90%; height: 92%; object-fit: contain; }
+  h4 { font: 600 1.2rem/1.35 var(--body); margin: 14px 0 4px; }
+  h4 a { color: var(--ink); }
+  li p { margin: 0; color: var(--muted); font-size: 1rem; }
+  li .links { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; }
+  .arrows { display: flex; gap: 10px; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--frame); border-radius: 50%; background: none; transition: opacity 0.2s, color 0.2s, border-color 0.2s; }
+  button:hover { border-color: var(--rose); color: var(--rose); }
+  button:disabled { opacity: 0.35; cursor: default; border-color: var(--frame); color: inherit; }
+  @media (max-width: 1040px) { ul { --n: 3; } }
+  @media (max-width: 760px) { ul { --n: 2; --gap: 20px; } }
+  /* On a phone the next card peeks in, to show there is more */
+  @media (max-width: 540px) { ul { --n: 1.25; --gap: 16px; } .arrows { display: none; } }
+</style>
+
+<script>
+  document.querySelectorAll('#portfolio .group').forEach((group) => {
+    const row = group.querySelector('ul')!, arrows = group.querySelector<HTMLElement>('.arrows')!;
+    const [back, next] = arrows.querySelectorAll('button');
+    const update = () => {
+      const room = row.scrollWidth - row.clientWidth;
+      arrows.hidden = room < 4;
+      back.disabled = row.scrollLeft < 4;
+      next.disabled = row.scrollLeft > room - 4;
+    };
+    // Move by as many whole cards as fit
+    const move = (way: number) => {
+      const [a, b] = row.children as unknown as HTMLElement[];
+      const step = b.offsetLeft - a.offsetLeft;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollBy({ left: way * step * Math.max(1, Math.floor((row.clientWidth + 30) / step)), behavior: still ? 'instant' : 'smooth' });
+    };
+    back.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    row.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(row);
+  });
+</script>

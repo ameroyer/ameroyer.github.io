@@ -2,10 +2,11 @@
 title: "Knowledge Distillation: A good teacher is patient and consistent"
 paperurl: "https://arxiv.org/abs/2106.05237"
 year: 2022
-selected: false
+selected: true
 authors: 'Lucas Beyer*, Xiaohua Zhai*, <span class="first_author">Amélie Royer</span>*, Larisa Markeeva*, Rohan Anil, Alexander Kolesnikov'
 venue: "Conference on Computer Vision and Pattern Recognition (CVPR) (oral)"
-teaser: "thumbs/pub/distill_thumb.png"
+short: "CVPR oral"
+teaser: "thumbs/papers/good_teacher.webp"
 bibtex: |
   @InProceedings{Beyer_2022_CVPR,
     author    = {Beyer, Lucas and Zhai, Xiaohua and Royer, Amélie and Markeeva, Larisa and Anil, Rohan and Kolesnikov, Alexander},

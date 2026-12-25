@@ -1,5 +1,6 @@
 ---
 title: "Wonderwheel"
+kind: quest
 date: 2017-12-02
 languages: [html5, css3]
 thumb: /images/thumbs/portfolio/wonderwheel.png

@@ -6,7 +6,8 @@ year: 2017
 selected: false
 authors: '<span class="first_author">Amélie Royer</span>*, Alexander Kolesnikov*, Christoph Lampert'
 venue: "British Machine Vision Conference (BMVC)"
-teaser: "thumbs/pub/pic_thumb.png"
+short: "BMVC"
+teaser: "thumbs/papers/colorization.webp"
 code: "https://github.com/ameroyer/PIC"
 bibtex: |
   @InProceedings{Royer_2017_BMVC,

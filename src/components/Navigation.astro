@@ -1,199 +1,108 @@
 ---
-const pathname = Astro.url.pathname;
-
-const navItems = [
-  {
-    href: '/',
-    label: 'about',
-    bmClass: 'bm-home',
-    colorHex: '#4FA8E0',
-    // fa-home equivalent
-    icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`,
-  },
-  {
-    href: '/cv',
-    label: 'cv',
-    bmClass: 'bm-cv',
-    colorHex: '#7EC832',
-    // fa-user equivalent
-    icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>`,
-  },
-  {
-    href: '/publications',
-    label: 'papers',
-    bmClass: 'bm-pub',
-    colorHex: '#FF8A00',
-    // fa-graduation-cap equivalent
-    icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>`,
-  },
-  {
-    href: '/portfolio',
-    label: 'portfolio',
-    bmClass: 'bm-port',
-    colorHex: '#B47FFF',
-    // Laptop / code screen
-    icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/><path d="M6 14l2-2-2-2 1.4-1.4L10 12l-2.6 2.6L6 14zm4 0h6v-2h-6v2z"/></svg>`,
-  },
-  {
-    href: '/notes',
-    label: 'reading notes',
-    bmClass: 'bm-notes',
-    colorHex: '#FF4D6B',
-    // Sheet of paper with lines
-    icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>`,
-  },
+import { magic } from '../data/site';
+const links = [
+  ['top', 'About Me'],
+  ['papers', 'Papers'],
+  ['cv', 'CV'],
+  ['portfolio', 'Portfolio'],
+  ['stickers', 'Stickers'],
 ];
-
-function isActive(href: string): boolean {
-  if (href === '/') return pathname === '/' || pathname === '';
-  return pathname.startsWith(href);
-}
 ---
-
-<header
-  id="site-header"
-  class="fixed top-0 left-0 right-0 z-50"
-  style="background: #1a1625; border-bottom: 1px solid rgba(255,255,255,0.06); box-shadow: 0 2px 16px rgba(0,0,0,0.35); overflow: visible;"
->
-  <div class="max-w-6xl mx-auto px-4 sm:px-6" style="position: relative; height: 56px; display: flex; align-items: stretch; justify-content: space-between;">
-
-    <!-- Logo -->
-    <a
-      href="/"
-      class="flex items-center font-semibold text-base tracking-tight transition-opacity hover:opacity-60 shrink-0"
-      style="color: #ede9f8;"
-    >
-      Amélie Royer
-    </a>
-
-    <!-- Hover label — appears on bookmark hover, fades in/out -->
-    <div
-      id="nav-hover-label"
-      class="hidden md:flex items-center"
-      style="
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        top: 0; bottom: 0;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.18s ease;
-      "
-      aria-hidden="true"
-    >
-      <span
-        id="nav-hover-text"
-        style="font-size: 1.3rem; font-weight: 700; font-variant: small-caps; letter-spacing: 0.06em; transition: color 0.18s;"
-      ></span>
-    </div>
-
-    <!-- Right side: bookmark tabs + theme toggle (desktop) -->
-    <div class="hidden md:flex items-stretch gap-10" style="align-items: stretch;">
-      <!-- Desktop bookmark tabs — equal width, icon only, extend above header to prevent gap -->
-      <nav class="flex items-stretch gap-0.5" style="align-items: stretch;">
-        {navItems.map((item) => (
-          <a
-            href={item.href}
-            class={`nav-bookmark ${item.bmClass}${isActive(item.href) ? ' active' : ''}`}
-            data-label={item.label}
-            data-color={item.colorHex}
-            title={item.label}
-          >
-            <!-- ::before covers the gap on translateY via CSS -->
-            <Fragment set:html={item.icon} />
-          </a>
-        ))}
-      </nav>
-
-      <!-- Theme toggle -->
-      <button id="theme-toggle" class="theme-toggle self-center ml-3" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
-        <!-- Moon icon (shown in light mode to switch to dark) -->
-        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <!-- Sun icon (shown in dark mode to switch to light) -->
-        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"/>
-          <line x1="12" y1="1" x2="12" y2="3"/>
-          <line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/>
-          <line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile hamburger -->
-    <button
-      id="mobile-menu-btn"
-      class="md:hidden flex flex-col justify-center gap-1.5 p-2 rounded self-center"
-      aria-label="Toggle menu"
-    >
-      <span class="w-5 h-0.5 block rounded" style="background: #ede9f8;"></span>
-      <span class="w-5 h-0.5 block rounded" style="background: #ede9f8;"></span>
-      <span class="w-5 h-0.5 block rounded" style="background: #ede9f8;"></span>
+<header>
+  <div class="wrap bar">
+    <a class="name" href="/#top">Amélie Royer</a>
+    <nav aria-label="Sections" class:list={[magic && 'magic']}>
+      {links.map(([id, label]) => (
+        <a href={`/#${id}`} data-section={id} style={`--gem:var(--gem-${id})`}><span>{label}</span></a>
+      ))}
+    </nav>
+    <button id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="sun" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.600" fill="currentColor" />
+        <path d="M12 1.500 13 5H11ZM12 22.500 11 19H13ZM1.500 12 5 11V13ZM22.500 12 19 13V11ZM4.600 4.600 7.800 6.300 6.300 7.800ZM19.400 19.400 16.200 17.700 17.700 16.200ZM19.400 4.600 17.700 7.800 16.200 6.300ZM4.600 19.400 6.300 16.200 7.800 17.700Z" fill="currentColor" />
+      </svg>
+      <svg class="moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor" />
+        <path d="M18 2.5 19 6l3.5 1L19 8l-1 3.5L17 8l-3.500-1L17 6Z" fill="currentColor" />
+      </svg>
     </button>
-  </div>
-
-  <!-- Mobile dropdown -->
-  <div id="mobile-menu" class="mobile-menu md:hidden">
-    {navItems.map((item) => (
-      <a
-        href={item.href}
-        class={`bm-mobile-item ${item.bmClass}`}
-      >
-        <Fragment set:html={item.icon} />
-        {item.label}
-      </a>
-    ))}
   </div>
 </header>
 
-<script>
-  // Mobile toggle
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => menu?.classList.toggle('open'));
-
-  // Bookmark hover label
-  const bookmarks = document.querySelectorAll<HTMLElement>('.nav-bookmark');
-  const labelWrap = document.getElementById('nav-hover-label') as HTMLElement | null;
-  const labelText = document.getElementById('nav-hover-text') as HTMLElement | null;
-
-  bookmarks.forEach((bm) => {
-    bm.addEventListener('mouseenter', () => {
-      if (labelText) {
-        labelText.textContent = bm.dataset.label ?? '';
-        labelText.style.color = bm.dataset.color ?? '#1e1b2e';
-      }
-      if (labelWrap) labelWrap.style.opacity = '1';
-    });
-    bm.addEventListener('mouseleave', () => {
-      if (labelWrap) labelWrap.style.opacity = '0';
-    });
-  });
-
-  // Theme toggle
-  function applyTheme(isLight: boolean) {
-    document.documentElement.classList.toggle('light', isLight);
-    const sunIcon = document.getElementById('theme-icon-sun');
-    const moonIcon = document.getElementById('theme-icon-moon');
-    if (sunIcon) sunIcon.style.display = isLight ? 'none' : 'block';
-    if (moonIcon) moonIcon.style.display = isLight ? 'block' : 'none';
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 28px; min-height: 60px; }
+  .name { font: 400 1.4rem/1 var(--display); color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
+  nav { display: flex; gap: clamp(14px, 3vw, 30px); }
+  nav a {
+    position: relative; display: flex; white-space: nowrap;
+    font-weight: 500; font-size: 1rem; line-height: 46px; color: var(--muted); text-decoration: none;
   }
+  nav a[data-section]:is(:hover, :focus-visible, [aria-current]) { color: var(--ink); }
+  /* A gleam in the gem's colour runs through the name. It stays under the text until that has faded back in */
+  nav span { color: var(--muted); transition: color 0.3s, background-size 0s 0.3s; }
+  nav a:is(:hover, :focus-visible, [aria-current]) span { color: var(--ink); }
+  nav.magic span {
+    --deep: color-mix(in srgb, var(--gem) 70%, var(--ink));
+    background: linear-gradient(100deg, var(--ink) 20%, var(--deep) 40%, var(--gem) 50%, var(--deep) 60%, var(--ink) 80%) 0 0 / 0 0;
+    -webkit-background-clip: text; background-clip: text; animation: gleam 1.6s linear infinite paused;
+  }
+  nav.magic a[data-section]:is(:hover, :focus-visible) span { color: transparent; background-size: 200% 100%; animation-play-state: running; transition-delay: 0s; }
+  @keyframes gleam { from { background-position: 200% 0; } to { background-position: 0 0; } }
+  /* A line opens from the middle and a star turns into place on it */
+  nav a::before {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--gem);
+    transform: scaleX(0); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  nav.magic a::after {
+    content: ''; position: absolute; left: 50%; bottom: -3px; width: 16px; height: 16px; margin-left: -8px; background: var(--gem);
+    clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+    /* At rest: a small dim star under each name */
+    transform: scale(0.5) rotate(-180deg); opacity: 0.6; transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  nav a:is(:hover, :focus-visible, [aria-current])::before { transform: none; }
+  nav.magic a:is(:hover, :focus-visible, [aria-current])::after { transform: none; opacity: 1; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border: 0; background: none; color: var(--rose); }
+  /* The icon is where a click takes you: sun in the dark, moon in the light */
+  :global(html.light) .sun, :global(html:not(.light)) .moon { display: none; }
+  @media (max-width: 760px) {
+    .bar { flex-wrap: wrap; gap: 0 16px; padding-top: 6px; }
+    nav { order: 3; width: 100%; justify-content: space-between; }
+  }
+</style>
 
-  // Apply saved theme on load
-  const savedTheme = localStorage.getItem('theme');
-  const isLight = savedTheme === 'light';
-  applyTheme(isLight);
+<script>
+  import { smoothly } from '../scripts/smoothly';
 
-  const themeToggle = document.getElementById('theme-toggle');
-  themeToggle?.addEventListener('click', () => {
-    const nowLight = !document.documentElement.classList.contains('light');
-    applyTheme(nowLight);
-    localStorage.setItem('theme', nowLight ? 'light' : 'dark');
+  document.getElementById('theme')!.addEventListener('click', () => {
+    smoothly(() => {
+      const light = document.documentElement.classList.toggle('light');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    });
   });
+
+  // Arriving on /#section: jump there once images have settled
+  addEventListener('load', () => {
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  });
+
+  // Mark the section being read
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav a[data-section]')];
+  const sections = links
+    .map((a) => document.getElementById(a.dataset.section!))
+    .filter((s): s is HTMLElement => !!s);
+  if (sections.length) {
+    const mark = () => {
+      const line = innerHeight * 0.35;
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const now = atEnd ? sections.at(-1) : sections.filter((s) => s.getBoundingClientRect().top <= line).at(-1);
+      links.forEach((a) => {
+        if (a.dataset.section === now?.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    mark();
+  }
 </script>

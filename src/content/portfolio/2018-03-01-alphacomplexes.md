@@ -1,5 +1,6 @@
 ---
 title: "Mesh Generation with Alpha Complexes"
+kind: explainer
 date: 2018-03-01
 languages: [python, maths]
 colab: "https://colab.research.google.com/github/ameroyer/ameroyer.github.io/blob/master/notebooks/2016_08_01_AlphaComplexes/alpha_complexes.ipynb"

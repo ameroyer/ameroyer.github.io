@@ -1,0 +1,339 @@
+/* ─── Post / note content ───────────────────────── */
+.post-content {
+  color: var(--ink);
+  line-height: 1.8;
+}
+.post-content .summary {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+.post-content .pros { color: var(--leaf); font-weight: 600; }
+.post-content .cons { color: var(--rose); font-weight: 600; }
+
+
+.post-content code {
+  background: var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.875em;
+  color: var(--rose);
+}
+.post-content pre {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.post-content pre code {
+  background: none;
+  padding: 0;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+.post-content h1, .post-content h2, .post-content h3,
+.post-content h4, .post-content h5, .post-content h6 {
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.post-content h1 {
+  font-size: 2rem;
+  color: var(--ink);
+}
+.post-content h2 { font: 400 1.75rem/1.2 var(--display); }
+.post-content h3 { font: 400 1.35rem/1.25 var(--display); }
+/* H4 — lighter label */
+.post-content h4 {
+  font-size: 1rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.post-content p { margin-bottom: 1.25rem; }
+.post-content a {
+  color: var(--sky);
+  text-decoration: underline;
+  text-decoration-color: rgba(126,200,240,0.35);
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.post-content a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.post-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; }
+.post-content ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.25rem; }
+.post-content ul ul { list-style-type: circle; margin-bottom: 0.25rem; }
+.post-content ul ul ul { list-style-type: square; }
+.post-content li { margin-bottom: 0.6rem; padding-left: 0.25rem; }
+.post-content li > ul, .post-content li > ol { margin-top: 0.4rem; }
+.post-content blockquote {
+  border-left: 3px solid var(--line);
+  padding-left: 1.25rem;
+  margin: 1.5rem 0;
+  color: var(--muted);
+  font-style: italic;
+}
+.post-content img {
+  max-width: 100%;
+  border-radius: 8px;
+  display: block;
+  margin: 1.5rem auto;
+}
+/* Flex row for side-by-side images */
+.post-content .img-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem auto;
+  flex-wrap: wrap;
+}
+.post-content .img-row img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+/* Figure block with caption */
+.post-content .figure {
+  margin: 2rem auto;
+  text-align: center;
+  max-width: 92%;
+}
+.post-content .figure img {
+  margin: 0 auto 0;
+  border: 1px solid var(--line);
+}
+.post-content .figure p {
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+  text-align: left;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+.post-content .figure p b {
+  color: var(--ink);
+  font-style: normal;
+}
+/* Italic emphasis — stand out from body text */
+.post-content em {
+  color: var(--rose);
+  font-style: italic;
+}
+/* Citation markers */
+.post-content .citations {
+  font-weight: 600;
+  color: var(--sky);
+  font-size: 0.85em;
+}
+.post-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+.post-content th {
+  background: var(--panel);
+  padding: 0.6rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid var(--line);
+}
+.post-content td { padding: 0.6rem 1rem; border: 1px solid var(--line); }
+
+/* ─── Checkbox accordion (.long_result) ─────────── */
+.post-content input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.post-content label.long_result {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.35rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  background: rgba(222, 120, 155, 0.1);
+  border: 1px solid rgba(222, 120, 155, 0.25);
+  color: var(--rose);
+  transition: background 0.2s ease, border-color 0.2s ease;
+  margin: 0.75rem 0 0.25rem;
+  user-select: none;
+}
+.post-content label.long_result:hover {
+  background: rgba(222, 120, 155, 0.18);
+  border-color: rgba(222, 120, 155, 0.4);
+}
+.post-content label.long_result::before {
+  content: '▶';
+  font-size: 0.6rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.post-content input[type="checkbox"]:checked + label.long_result {
+  background: rgba(222, 120, 155, 0.18);
+  border-color: rgba(222, 120, 155, 0.4);
+}
+.post-content input[type="checkbox"]:checked + label.long_result::before {
+  transform: rotate(90deg);
+}
+
+/* Content hidden by default, revealed on check */
+.post-content input[type="checkbox"] + label.long_result + .long_result {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.35s ease;
+  margin: 0;
+}
+.post-content input[type="checkbox"]:checked + label.long_result + .long_result {
+  max-height: 1400px;
+  opacity: 1;
+}
+
+/* ─── Idyll interactive components ──────────────── */
+
+/* Orange / blue population colors */
+.post-content .popa { color: var(--amber); font-weight: 600; }
+.post-content .popb { color: var(--sky); font-weight: 600; }
+
+/* Legend */
+.post-content .legend_lines   { color: var(--sky); font-weight: 700; }
+.post-content .legend_circles { color: var(--amber); font-weight: 700; }
+
+/* Draggable dynamic values — make them look interactive */
+.post-content .idyll-dynamic {
+  display: inline-block;
+  color: var(--rose);
+  font-weight: 700;
+  border-bottom: 2px dashed rgba(222, 120, 155, 0.7);
+  padding: 0 2px;
+  cursor: ew-resize;
+  transition: color 0.15s, border-color 0.15s;
+}
+.post-content .idyll-dynamic:hover {
+  color: var(--rose);
+  border-bottom-color: var(--rose);
+}
+
+/* Displayed computed values */
+.post-content .idyll-display {
+  display: inline-block;
+  color: var(--rose);
+  font-weight: 600;
+}
+
+/* Simulate button */
+.post-content .simulate {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(222, 120, 155, 0.5);
+  background: rgba(222, 120, 155, 0.12);
+  color: var(--rose);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  user-select: none;
+}
+.post-content .simulate:hover {
+  background: rgba(222, 120, 155, 0.25);
+  border-color: rgba(222, 120, 155, 0.8);
+  transform: translateY(-1px);
+}
+.post-content .simulate:active {
+  transform: translateY(0);
+  background: rgba(222, 120, 155, 0.35);
+}
+
+/* Definition callout */
+.post-content .definition {
+  text-align: center;
+  font-style: italic;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+
+/* Equation box */
+.post-content .equation {
+  width: 80%;
+  margin: 0 auto 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+/* Figure container */
+.post-content .figure {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Detail callout (tooltip-like) */
+.post-content .detail {
+  position: relative;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  border: 1px solid rgba(255, 138, 0, 0.4);
+  border-radius: 6px;
+  background: rgba(255, 138, 0, 0.05);
+  margin: 1rem 0;
+}
+
+/* Inline dashed text hint */
+.post-content .text_detail {
+  color: var(--amber);
+  border-bottom: 1px dashed rgba(255, 138, 0, 0.7);
+  cursor: help;
+}
+
+/* D3 visualization canvas */
+.post-content .d3-component {
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1rem auto;
+}
+.post-content .d3-component svg {
+  max-height: 300px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: block;
+  margin: auto;
+}
+
+/* Aside / annotation panels */
+.post-content .aside {
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-left: 2px solid rgba(222, 120, 155, 0.3);
+  padding-left: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+/* Accent body text */
+.post-content .accent-body { color: var(--rose); }
+
+
+/* KaTeX */
+.katex-display { overflow-x: auto; padding: 1rem 0; }
+@media (max-width: 700px) {
+  .post-content .equation { width: 100%; }
+  .post-content p > span { max-width: 100%; }
+  .post-content .katex { display: inline-block; max-width: 100%; overflow: auto hidden; vertical-align: middle; }
+}

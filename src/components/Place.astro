@@ -1,0 +1,39 @@
+---
+// A place's logo in two thin rings. Hover shows the logo in its own colours.
+// ratio is the width / height of the file, which is cropped to the ink so that it centres exactly.
+const places = {
+  kyutai: { file: 'kyutai.svg', ratio: 4.0428, brand: 'linear-gradient(90deg, #39f2ae 13.5%, var(--ink) 0)' },
+  qualcomm: { file: 'qualcomm.svg', ratio: 0.8688, brand: 'var(--qualcomm)' },
+  google: { file: 'google.svg', ratio: 0.9750, brand: 'conic-gradient(#ea4335 60deg, #4285f4 0 140deg, #34a853 0 242deg, #fbbc05 0 298deg, #ea4335 0)' },
+  ista: { file: 'ista.svg', ratio: 1.4335, brand: 'var(--ista)' },
+  inria: { file: 'inria.svg', ratio: 3.4255, brand: '#e53516' },
+  ens: { file: 'ens.png', ratio: 1.0658, brand: 'var(--ens)' },
+};
+const p = places[Astro.props.logo as keyof typeof places];
+// Same diagonal for all, so wide and square logos fill the circle equally
+const width = 66 / Math.hypot(1, 1 / p.ratio);
+---
+<span class="place" aria-hidden="true">
+  <svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor">
+    <circle r="49" stroke-width="1.4" />
+    <circle r="45.5" stroke-width="0.7" />
+  </svg>
+  <i style={`width:${width.toFixed(2)}%;aspect-ratio:${p.ratio};--logo:url(/images/places/${p.file});--brand:${p.brand}`}></i>
+</span>
+<style>
+  .place {
+    position: relative; display: block; width: 98px; height: 98px;
+    color: color-mix(in oklab, var(--rose) 45%, var(--muted));
+    --qualcomm: #3253dc; --ista: #00643a; --ens: #324c98;
+  }
+  /* The darkest brand colours, lifted enough to read on the dark ground */
+  :global(html:not(.light)) .place { --qualcomm: #6d86f2; --ista: #2fa36f; --ens: #7690dc; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  i {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--ink);
+    -webkit-mask: var(--logo) center / 100% 100% no-repeat; mask: var(--logo) center / 100% 100% no-repeat;
+  }
+  i::before { content: ''; position: absolute; inset: 0; background: var(--brand); opacity: 0; transition: opacity 0.35s; }
+  :global(li:hover) > .place i::before { opacity: 1; }
+  @media (max-width: 480px) { .place { width: 74px; height: 74px; } }
+</style>

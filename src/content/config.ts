@@ -6,6 +6,8 @@ const publications = defineCollection({
     title: z.string(),
     authors: z.string(),
     venue: z.string(),
+    // Shown next to the year, e.g. "CVPR"
+    short: z.string(),
     year: z.number(),
     selected: z.boolean().optional().default(false),
     paperurl: z.string().optional(),
@@ -13,6 +15,10 @@ const publications = defineCollection({
     poster: z.string().optional(),
     code: z.string().optional(),
     demo: z.string().optional(),
+    project: z.string().optional(),
+    // Orders papers within a year; only the year is shown.
+    date: z.coerce.date().optional(),
+    // In public/images, 16:10 (640 x 400): it fills its frame
     teaser: z.string().optional(),
     bibtex: z.string().optional(),
   }),
@@ -23,6 +29,12 @@ const portfolio = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    kind: z.enum(['tool', 'explainer', 'quest']),
+    label: z.string().optional(),
+    // Cut-out logo in public/images/logos (without .webp) and the colour behind it
+    logo: z.string().optional(),
+    tint: z.string().optional(),
+    site: z.string().optional(),
     github: z.string().optional(),
     languages: z.union([z.array(z.string()), z.string()]).transform((val) =>
       Array.isArray(val) ? val : [val]

@@ -7,8 +7,9 @@ year: 2020
 selected: false
 authors: '<span class="first_author">Amélie Royer</span> and Christoph Lampert'
 venue: "Winter Conference on Applications of Computer Vision (WACV)"
+short: "WACV"
 code: "https://github.com/ameroyer/Flextuning"
-teaser: "thumbs/pub/flextuning_thumb.png"
+teaser: "thumbs/papers/flextuning.webp"
 bibtex: |
   @InProceedings{Royer_2020_Flextuning,
     author = {Royer, Amélie and Lampert, Christoph H.},

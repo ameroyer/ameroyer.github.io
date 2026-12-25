@@ -1,5 +1,6 @@
 ---
 title: "Codenames Solo"
+kind: quest
 date: 2024-03-08
 github: "https://github.com/ameroyer/codenames_solo"
 languages: [python, streamlit]

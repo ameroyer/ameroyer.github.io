@@ -1,0 +1,137 @@
+---
+// Click to reveal the email address: a rose blooms on the envelope and a sword is drawn from it, hilt first,
+// writing the address on its way (for Utena). Clicking the address folds it away again.
+// The address is only put together on that click, so it is nowhere in the page for bots to collect.
+const { logo = false } = Astro.props;   // logo: no word next to the envelope
+---
+<span class="email" aria-live="polite">
+  <button type="button" class:list={['toggle', 'mail', logo && 'logo']} aria-label={logo ? 'Show Email' : undefined}>
+    <svg width={logo ? 20 : 17} height={logo ? 20 : 17} viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v.4L12 14 0 6.400V6a2 2 0 0 1 2-2ZM0 8.800 12 16.400 24 8.800V18a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2Z" fill="currentColor" /></svg>{!logo && 'Show Email'}
+  </button>
+</span>
+<template id="duel">
+  <svg class="rose" viewBox="0 0 24 24" aria-hidden="true">
+    <g fill="#ee86ad" stroke="#b8336a" stroke-width="1"><circle cx="12.0" cy="6.4" r="5.300" /><circle cx="17.3" cy="10.3" r="5.300" /><circle cx="15.3" cy="16.5" r="5.300" /><circle cx="8.7" cy="16.5" r="5.300" /><circle cx="6.7" cy="10.3" r="5.300" /></g>
+    <circle cx="12" cy="12" r="6" fill="#f7b3cb" stroke="#b8336a" />
+    <path d="M12 12C12 10.500 14 10.800 14 12.500 14 14.800 10 14.800 9.600 12.200 9.200 9 13.500 7.800 15.600 10M8 14.500C9.500 17.200 14 17.200 16 14.500" fill="none" stroke="#b8336a" stroke-width="1.200" stroke-linecap="round" />
+  </svg>
+  <span class="sword" aria-hidden="true"><svg width="28" height="18" viewBox="0 0 28 18">
+    <path d="M5 9H22" stroke="#c2386f" stroke-width="3.400" />
+    <path d="M9.500 7.500V10.500M13.500 7.500V10.500M17.500 7.500V10.500" stroke="#f0c052" stroke-width="1.200" />
+    <path d="M1.500 1Q6.500 4 5 9 6.500 14 1.500 17" fill="none" stroke="#e0a93a" stroke-width="2.600" stroke-linecap="round" />
+    <circle cx="24" cy="9" r="3" fill="#e0a93a" /><circle cx="5" cy="9" r="2.200" fill="#ee86ad" />
+  </svg></span>
+</template>
+
+<style>
+  .email { position: relative; display: inline-flex; min-width: 194px; }
+  .email:has(.logo) { min-width: 44px; }
+  .mail { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; color: var(--link); }
+  .logo { width: 44px; height: 44px; justify-content: center; color: var(--muted); }
+  .email :global(.address) { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background-color: transparent; color: var(--link); white-space: nowrap; user-select: text; }
+  .email :global(.write) { display: grid; place-items: center; margin-left: 8px; }
+  .email :global(.rose) { flex: none; width: 21px; height: 21px; margin: -2px; }
+  /* The link is uncovered from the rose to the end, along with the hilt */
+  .email > :global(span:first-child) { display: inline-flex; }
+  .email :global(.writing) { animation: write 1.1s 0.4s ease-in-out both; }
+  .email :global(.writing .rose) { animation: bloom 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  .email :global(.sword) {
+    position: absolute; left: 20px; bottom: -4px; width: calc(100% - 20px); height: 3px; pointer-events: none;
+    background: linear-gradient(#fff, #aeb6c8); box-shadow: 0 0 7px #f3a6c0; clip-path: none;
+    animation: draw 1.1s 0.4s ease-in-out both, vanish 0.6s 1.65s ease-in both;
+  }
+  .email :global(.sword svg) { position: absolute; left: calc(100% - 4px); top: 50%; margin-top: -9px; animation: appear 0.2s 0.4s both; }
+  :global(.petal) {
+    position: absolute; z-index: 30; width: var(--s); height: calc(var(--s) * 0.8); pointer-events: none;
+    background: linear-gradient(135deg, #f9c6d8, #e56b9b); border-radius: 90% 10% 80% 30%; animation: fall var(--t) ease-in both;
+  }
+  .email :global(.closing) { animation: write 0.28s ease-in reverse both; }
+  .email :global(.closing .rose) { animation: bloom 0.28s ease-in reverse both; }
+  @keyframes write { from { clip-path: inset(-12px calc(100% - 26px) -12px -12px); } to { clip-path: inset(-12px -2px -12px -12px); } }
+  @keyframes bloom { from { transform: scale(0) rotate(-200deg); } to { transform: none; } }
+  @keyframes draw { from { width: 0; } }
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes vanish { 30% { opacity: 1; filter: brightness(1.6) drop-shadow(0 0 6px #fff); } to { opacity: 0; } }
+  @keyframes fall {
+    from { transform: rotate(var(--r)); opacity: 1; } 60% { opacity: 1; }
+    to { transform: translate(var(--x), 85px) rotate(calc(var(--r) + 260deg)) rotateX(200deg); opacity: 0; }
+  }
+</style>
+
+<script>
+  import { magic } from '../data/site';
+
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+  document.querySelectorAll<HTMLButtonElement>('.mail').forEach((button) => {
+    const box = button.parentElement!;
+    const lively = () => magic && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let busy = false;
+
+    const petals = (count: number, from: number, to: number, time = 1.2) => {
+      const r = box.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('i');
+        p.className = 'petal';
+        p.style.cssText = `left:${scrollX + r.left + from + Math.random() * (to - from)}px;top:${scrollY + r.top + Math.random() * r.height}px;`
+          + `--s:${7 + Math.random() * 6}px;--r:${Math.random() * 360}deg;--x:${Math.random() * 70 - 40}px;--t:${time * (1 + Math.random() * 0.9)}s`;
+        p.addEventListener('animationend', () => p.remove());
+        document.body.append(p);
+      }
+    };
+
+    const show = async () => {
+      if (busy) return;
+      busy = true;
+      const [rose, sword] = [...document.querySelector<HTMLTemplateElement>('#duel')!.content.cloneNode(true).childNodes]
+        .filter((n): n is HTMLElement => n.nodeType === 1);
+      const text = ['kyutai.org', 'amelie'].reverse().join(String.fromCharCode(64));
+      const cover = document.createElement('span');
+      const address = document.createElement('button');
+      address.type = 'button';
+      address.className = 'address toggle';
+      address.title = 'Hide';
+      if (magic) address.append(rose);
+      address.append(text);
+      const write = document.createElement('a');   // the envelope moves behind the address and opens a new email
+      write.className = 'write';
+      write.href = `mailto:${text}`;
+      write.title = 'Write to me';
+      write.setAttribute('aria-label', 'Write to me');
+      const envelope = button.querySelector('svg')!.cloneNode(true) as SVGElement;
+      envelope.setAttribute('width', '17');
+      envelope.setAttribute('height', '17');
+      write.append(envelope);
+      cover.append(address, write);
+      address.addEventListener('click', () => { if (!getSelection()?.toString()) hide(cover); });   // selecting it to copy is not a click
+      button.replaceWith(cover);
+      address.focus({ preventScroll: true });
+      if (lively()) {
+        cover.className = 'writing';
+        box.append(sword);
+        petals(5, 0, 24);                       // as the rose opens
+        await wait(1700);
+        petals(14, 24, box.offsetWidth);        // as the sword comes apart
+        await wait(600);
+        sword.remove();
+        cover.className = '';
+      }
+      busy = false;
+    };
+
+    const hide = async (cover: HTMLElement) => {
+      if (busy) return;
+      busy = true;
+      if (lively()) {
+        cover.className = 'closing';
+        petals(6, 0, box.offsetWidth, 0.5);
+        await wait(280);
+      }
+      cover.replaceWith(button);
+      button.focus({ preventScroll: true });
+      busy = false;
+    };
+
+    button.addEventListener('click', show);
+  });
+</script>

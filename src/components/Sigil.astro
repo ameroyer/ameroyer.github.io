@@ -1,0 +1,92 @@
+---
+import { magic } from '../data/site';
+
+// The magic circle around the portrait: two rings, an octagram and a crescent.
+const pt = (r: number, deg: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
+};
+// Twinkles just outside the ring: position, size, seconds per cycle, head start
+const twinkles = [
+  { x: 40, y: -284, s: 10, c: 'sky', t: 8.5, d: 0 },
+  { x: 268, y: -128, s: 7, c: 'leaf', t: 10, d: 4.3 },
+  { x: -168, y: -244, s: 8, c: 'amber', t: 8, d: 1 },
+  { x: 262, y: 134, s: 8, c: 'rose', t: 9.5, d: 4.8 },
+  { x: 128, y: 262, s: 10, c: 'amber', t: 9, d: 2.3 },
+  { x: -276, y: 86, s: 7, c: 'sky', t: 9.8, d: 1.2 },
+];
+const bits = Array.from({ length: 14 }, (_, i) => ({ a: (i * 360) / 14, r: 170 + ((i * 53) % 60), s: 6 + ((i * 7) % 9) }));
+const star = (r: number, step: number, n: number) =>
+  'M' + Array.from({ length: n }, (_, i) => pt(r, (i * step * 360) / n)).join('L') + 'Z';
+const sparkle = (r: number) => `M0 ${-r}Q${r * 0.12} ${-r * 0.12} ${r} 0Q${r * 0.12} ${r * 0.12} 0 ${r}Q${-r * 0.12} ${r * 0.12} ${-r} 0Q${-r * 0.12} ${-r * 0.12} 0 ${-r}Z`;
+---
+<div class="sigil">
+  <svg viewBox="-260 -260 520 520" aria-hidden="true" fill="none" stroke="currentColor">
+    <g class="slow">
+      <circle r="240" stroke-width="1.5" />
+      <circle r="219" stroke-width="0.8" />
+      {[0, 90, 180, 270].map((d) => (
+        <path d={sparkle(13)} transform={`rotate(${d}) translate(0 -240)`} class="gem" />
+      ))}
+    </g>
+    <g class="back">
+      <path d={star(219, 3, 8)} stroke-width="1" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <circle r="4" transform={`rotate(${i * 45}) translate(0 -219)`} class="gem" />
+      ))}
+    </g>
+    <path class="moon" d="M-96 -134A165 165 0 1 0 134 -96A150 150 0 1 1 -96 -134Z" />
+    {magic && twinkles.map(({ x, y, s, c, t, d }) => (
+      <g transform={`translate(${x} ${y})`}><path d={sparkle(s)} class="twinkle" style={`fill:var(--${c});animation-duration:${t}s;animation-delay:${-d}s`} /></g>
+    ))}
+    {magic && (
+      <g class="burst">
+        {bits.map(({ a, r, s }) => <g transform={`rotate(${a})`}><path d={sparkle(s)} class="bit" style={`--to:${-r - 70}px`} /></g>)}
+      </g>
+    )}
+  </svg>
+  <button type="button" id="portrait" aria-label="Flip the portrait">
+    <img src="/images/profile.webp" width="560" height="560" alt="Amélie Royer, lit by colourful projections of leaves" />
+  </button>
+</div>
+
+<style>
+  .sigil { position: relative; width: min(100%, 500px); aspect-ratio: 1; margin-inline: auto; color: var(--rose); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .slow { animation: turn 160s linear infinite; }
+  .back { animation: turn 220s linear infinite reverse; }
+  .gem { fill: var(--rose); stroke: none; }
+  .moon { fill: var(--rose); stroke: none; }
+  button {
+    position: absolute; inset: 22%; padding: 0; border: 0; border-radius: 50%; overflow: hidden;
+    background: var(--field); transition: transform 0.18s ease-in;
+  }
+  button.turning { transform: perspective(700px) rotateY(90deg); }
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* Quiet: they breathe in and out rather than pop */
+  .twinkle { stroke: none; opacity: 0.4; animation: twinkle 9s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 85%, 100% { opacity: 0; transform: scale(0.6); } 35%, 50% { opacity: 0.55; transform: scale(1); } }
+  .bit { fill: var(--rose); stroke: none; opacity: 0; }
+  .sigil.henshin .bit { animation: fly 1.1s ease-out; }
+  .sigil.henshin .moon { animation: turn 1.1s cubic-bezier(0.3, 0, 0.2, 1); }
+  @keyframes fly { 0% { transform: translateY(-120px) scale(0.3); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(var(--to)) rotate(90deg); opacity: 0; } }
+  @keyframes turn { to { transform: rotate(360deg); } }
+</style>
+
+<script>
+  // Easter egg: the portrait has a pixel art side
+  const button = document.getElementById('portrait')!;
+  const img = button.querySelector('img')!;
+  const sides = ['/images/profile.webp', '/images/github_avatar.png'];
+  let side = 0;
+  button.addEventListener('click', () => {
+    const sigil = button.parentElement!;
+    sigil.classList.add('henshin');   // sparkles, only drawn when the magic extras are on
+    setTimeout(() => sigil.classList.remove('henshin'), 1100);
+    button.classList.add('turning');
+    setTimeout(() => {
+      img.src = sides[(side = 1 - side)];
+      button.classList.remove('turning');
+    }, 180);
+  });
+</script>

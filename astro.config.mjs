@@ -8,6 +8,12 @@ import rehypeKatex from 'rehype-katex';
 export default defineConfig({
   site: 'https://ameroyer.github.io',
   output: 'static',
+  // The old tabs are now sections of the home page
+  redirects: {
+    '/publications': '/#papers',
+    '/portfolio': '/#portfolio',
+    '/cv': '/#cv',
+  },
   integrations: [
     mdx({
       remarkPlugins: [remarkMath],

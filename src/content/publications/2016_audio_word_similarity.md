@@ -5,7 +5,8 @@ year: 2016
 selected: false
 authors: '<span class="first_author">Amélie Royer</span>, Guillaume Gravier, Vincent Claveau'
 venue: "International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
-teaser: "thumbs/pub/sic_thumb.png"
+short: "ICASSP"
+teaser: "thumbs/papers/audio_similarity.webp"
 code: "https://github.com/ameroyer/SIC"
 bibtex: |
   @InProceedings{Royer_2016_ICAPS,
