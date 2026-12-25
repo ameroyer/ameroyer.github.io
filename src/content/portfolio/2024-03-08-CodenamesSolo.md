@@ -5,7 +5,7 @@ date: 2024-03-08
 github: "https://github.com/ameroyer/codenames_solo"
 languages: [python, streamlit]
 thumb: /images/thumbs/portfolio/codenames.jpg
-twitter_summary: "A streamlit-based app to play CodeNames against an AI"
+twitter_summary: "A streamlit-based app to play Codenames against an AI."
 ---
 
 [Codenames](https://codenamesgame.com/) is probably one of my favorite party games published in recent years. The core concept is extremely simple: Find a single-word hint which semantically links the words from your team, while being as unrelated as possible to the words on your opponent's team. In this blog post, I will briefly discuss how we can leverage language modeling to build a simple Codenames bot using `streamlit` and the OpenAI API. The resulting app is [hosted on Streamlit Cloud](https://codenames-solo.streamlit.app) and embedded below:

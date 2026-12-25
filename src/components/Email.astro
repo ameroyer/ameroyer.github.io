@@ -9,7 +9,7 @@ const { logo = false } = Astro.props;   // logo: no word next to the envelope
     <svg width={logo ? 20 : 17} height={logo ? 20 : 17} viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v.4L12 14 0 6.400V6a2 2 0 0 1 2-2ZM0 8.800 12 16.400 24 8.800V18a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2Z" fill="currentColor" /></svg>{!logo && 'Show Email'}
   </button>
 </span>
-<template id="duel">
+<template class="duel">
   <svg class="rose" viewBox="0 0 24 24" aria-hidden="true">
     <g fill="#ee86ad" stroke="#b8336a" stroke-width="1"><circle cx="12.0" cy="6.4" r="5.300" /><circle cx="17.3" cy="10.3" r="5.300" /><circle cx="15.3" cy="16.5" r="5.300" /><circle cx="8.7" cy="16.5" r="5.300" /><circle cx="6.7" cy="10.3" r="5.300" /></g>
     <circle cx="12" cy="12" r="6" fill="#f7b3cb" stroke="#b8336a" />
@@ -83,7 +83,7 @@ const { logo = false } = Astro.props;   // logo: no word next to the envelope
     const show = async () => {
       if (busy) return;
       busy = true;
-      const [rose, sword] = [...document.querySelector<HTMLTemplateElement>('#duel')!.content.cloneNode(true).childNodes]
+      const [rose, sword] = [...document.querySelector<HTMLTemplateElement>('.duel')!.content.cloneNode(true).childNodes]
         .filter((n): n is HTMLElement => n.nodeType === 1);
       const text = ['kyutai.org', 'amelie'].reverse().join(String.fromCharCode(64));
       const cover = document.createElement('span');

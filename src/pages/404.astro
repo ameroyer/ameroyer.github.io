@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gem from '../components/Gem.astro';
+import { magic } from '../data/site';
+---
+<BaseLayout title="Page not found" description="This page does not exist.">
+  <section class="wrap band lost">
+    {magic && <Gem id="papers" />}
+    <h1>Page not found</h1>
+    <p>You wandered into a labyrinth: there is no page at this address.</p>
+    <p><a href="/">Back to the home page</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost { min-height: 62vh; display: grid; place-content: center; justify-items: center; text-align: center; }
+  .lost :global(svg) { height: 96px; margin-bottom: 20px; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.05; margin: 0 0 16px; }
+  p { margin: 0 0 10px; }
+</style>

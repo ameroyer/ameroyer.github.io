@@ -19,6 +19,8 @@
   --body: 'Figtree', system-ui, sans-serif;
   /* One soul gem per section */
   --frame: #8c8790;   /* picture borders */
+  /* The foil under links on hover: five colours that loop */
+  --foil: linear-gradient(100deg, #ff6fb5, #ffb938, #4fe89b, #4fc0ff, #bf8cff, #ff6fb5);
   --gem-top: #6cc59a;
   --gem-papers: #f08db2;
   --gem-cv: #6fa8e8;
@@ -26,6 +28,7 @@
   --gem-stickers: #e2605f;
 }
 html.light {
+  --foil: linear-gradient(100deg, #e5127d, #f07000, #0a9f52, #0b7df0, #8a35f0, #e5127d);
   color-scheme: light;
   --ground: #fdfcfc;
   --field: #f4e9ec;
@@ -78,18 +81,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
    (background-size waits) until the plain colour has covered it again, so the text never blinks. */
 :is(#top, #papers, #cv, #portfolio, #stickers, footer) :is(a:not(.pic), .toggle) {
   text-decoration: none;
-  background: linear-gradient(100deg, var(--rose), var(--amber), var(--leaf), var(--sky), var(--rose)) 0 0 / 0 0;
+  --loop: 120px;   /* width of one rainbow: short enough to show several colours in a small link */
+  background: var(--foil) 0 0 / 0 0;
   -webkit-background-clip: text; background-clip: text;
-  animation: foil 2.5s linear infinite paused; transition: color 0.3s, background-size 0s 0.3s;
+  animation: foil 2s linear infinite paused; transition: color 0.3s, background-size 0s 0.3s;
 }
 :is(#top, #papers, #cv, #portfolio, #stickers, footer) :is(a:not(.pic), .toggle):is(:hover, :focus-visible) {
-  color: transparent; background-size: 200% 100%; animation-play-state: running; transition-delay: 0s;
+  color: transparent; background-size: var(--loop) 100%; animation-play-state: running; transition-delay: 0s;
 }
 /* Logos have a colour of their own, or they would fade with the text */
 :is(#top, footer) :is(a, .mail) svg { color: var(--link); transition: color 0.3s; }
 :is(#top, footer) .logos > a svg, :is(#top, footer) .logo svg { color: var(--muted); }
 :is(#top, footer) :is(a, .mail):is(:hover, :focus-visible) svg { color: var(--rose); }
-@keyframes foil { to { background-position: -200% 0; } }
+:is(#papers, #portfolio) :is(h3, h4) a:not(.pic) { --loop: 320px; animation-duration: 3.5s; }
+@keyframes foil { to { background-position: calc(-1 * var(--loop)) 0; } }
 a { transition: color 0.2s; }
 html body a:not(.pic):hover { color: var(--rose); }
 .spark {

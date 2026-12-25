@@ -3,6 +3,7 @@ title: "Vision-Speech Models: Teaching Speech Models to Converse About Images"
 paperurl: "https://arxiv.org/abs/2503.15633"
 code: "https://github.com/kyutai-labs/moshivis"
 demo: "https://vis.moshi.chat"
+project: "https://kyutai.org/moshivis"
 teaser: "thumbs/papers/moshivis.webp"
 year: 2026
 selected: true

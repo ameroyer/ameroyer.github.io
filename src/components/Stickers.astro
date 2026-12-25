@@ -8,7 +8,7 @@ import Lace from './Lace.astro';
   <div class="wrap band">
     <div class="head">
       <Heading id="stickers">Stickers</Heading>
-      <p>I also like to draw and print my stickers for my main projects. If you stumble upon me in a conference, you might get one :)</p>
+      <p>I also like to draw and print my stickers for my main projects. If you stumble upon me at a conference, you might get one :)</p>
     </div>
     <ul>
       {stickers.map((s) => (
@@ -25,7 +25,7 @@ import Lace from './Lace.astro';
 </section>
 
 <style>
-  section { --ink: #f4f2f3; --muted: #b5b1b6; --rose: #f3a6c0; --link: #a5d4ec; --lace: var(--ground); background: var(--night); color: var(--ink); overflow: clip; }
+  section { --ink: #f4f2f3; --muted: #b5b1b6; --rose: #f3a6c0; --link: #a5d4ec; --lace: var(--ground); --foil: linear-gradient(100deg, #ff6fb5, #ffb938, #4fe89b, #4fc0ff, #bf8cff, #ff6fb5); background: var(--night); color: var(--ink); overflow: clip; }
   .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 48px; }
   .head p { margin: 0; color: var(--muted); max-width: 52ch; }
   ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
