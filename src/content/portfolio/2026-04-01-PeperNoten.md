@@ -10,7 +10,7 @@ logo: pepernoten
 tint: "#9a7657"
 languages: [python]
 thumb: /images/thumbs/portfolio/pepernoten.png
-twitter_summary: "Turns arXiv papers into linked, illustrated reading notes in Obsidian, grouped by topic. (In Progress)"
+twitter_summary: "In progress. Turns arXiv papers into linked, illustrated reading notes in Obsidian, grouped by topic."
 ---
 
 I've always loved keeping clean organized notes from papers I'm reading and for that [Obsidian](https://obsidian.md) is my tool of choice. However, with the increasing number of research articles coming up each day on arXiv, I quickly found myself with more open tabs than actual notes...

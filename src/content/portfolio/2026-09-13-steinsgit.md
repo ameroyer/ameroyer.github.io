@@ -8,5 +8,5 @@ site: "https://ameroyer.github.io/steinsgit/"
 languages: [python]
 logo: steinsgit
 tint: "#5f7488"
-twitter_summary: "Draws git branches as diverging worldlines and measures how far each one has drifted."
+twitter_summary: "In progress. Draws git branches as diverging worldlines and measures how far each one has drifted."
 ---
