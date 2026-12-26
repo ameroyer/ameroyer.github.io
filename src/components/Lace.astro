@@ -1,5 +1,6 @@
 ---
-// Paper-cut lace along the bottom edge of a band. Colour: --lace, the ground it is cut into.
+// Paper-cut lace along the bottom edge of a band, or its top edge with `top`. Colour: --lace, the ground it is cut into.
+const { top = false } = Astro.props;
 const W = 72;
 const n = 40;
 const star = (x: number, y: number, r: number) =>
@@ -10,9 +11,10 @@ const units = Array.from({ length: n }, (_, i) => i * W);
 const edge = `M0 44V20` + units.map((x) => `Q${x + 4} 36 ${x + W / 2} 36T${x + W} 20`).join('') + `V44Z`;
 const holes = units.map((x) => star(x + W / 2, 20, 8) + dot(x + W / 2 - 15, 17, 2.2) + dot(x + W / 2 + 15, 17, 2.2) + dot(x, 7, 3)).join('');
 ---
-<svg class="lace" width={W * n} height="44" viewBox={`0 0 ${W * n} 44`} aria-hidden="true">
+<svg class:list={['lace', { top }]} width={W * n} height="44" viewBox={`0 0 ${W * n} 44`} aria-hidden="true">
   <path d={edge + holes} />
 </svg>
 <style>
   .lace { display: block; margin: 0 0 -1px 50%; transform: translateX(-50%); max-width: none; fill: var(--lace); }
+  .lace.top { margin: -1px 0 0 50%; transform: translateX(-50%) scaleY(-1); }
 </style>
