@@ -12,7 +12,7 @@ const cards = items.map((it) => {
   return { ...d, links, href: d.kind === 'tool' ? d.github ?? d.site ?? page : page ?? d.github };
 });
 const groups = [
-  { kind: 'tool', name: 'Tools', label: 'CuteAI', text: 'Tools I build to make my work easier. There is only one rule: A cute look.' },
+  { kind: 'tool', name: 'Tools', label: 'CuteAI', text: 'Tools I build to make my work easier. Being useful is good, being cute is mandatory.' },
   { kind: 'explainer', name: 'Explainers', text: 'Interactive explanations with blog and code.' },
   { kind: 'quest', name: 'Side Quests', text: 'Small random detours and fun ideas.' },
 ].map((g) => ({ ...g, cards: cards.filter((c) => c.kind === g.kind) }));
