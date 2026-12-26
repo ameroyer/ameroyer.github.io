@@ -58,7 +58,7 @@ $$
 where `MLP` is a Multi Layer Perceptron. The $$[ \cdot; \cdot]$$ operator denotes concatenation. This allows for very generic transformations, but can introduce a significant number of parameters for the model to train, depending on the depth of the network.
 
 <div class="figure">
-<img src="/images/posts/deep_visual_analogy_1.png">
+<img alt="Encoder and decoder networks for analogies (a is to b as c is to d), with three ways to combine features: add, mul and deep" src="/images/posts/deep_visual_analogy_1.png">
 <p><b>Figure:</b>  Illustration of the network structure for analogy making. The top portion shows the encoder, transformation module, and decoder. The botton portion illustrates each of the transformation variants. We share weights with all three encoder networks shown on the top left</p>
 </div>
 
@@ -105,7 +105,7 @@ The authors report results in terms of _pixel prediction error_. Out of the thre
 Disentanglement methods usually outperforms the other baselines, especially in _few-shots experiments_. In particular the `dist+cls` method usually wins by a large margin, which shows that the additional supervision really helps in learning a structured representation. However such supervisory signal sounds hard to obtain in practice in more generic scenarios.
 
 <div class="figure">
-<img src="/images/posts/deep_visual_analogy_2.png">
+<img alt="Examples of analogies on shapes, video game characters and 3D cars" src="/images/posts/deep_visual_analogy_2.png">
 <p><b>Figure 2:</b> Examples of samples from the three visual analogy datasets considered in experiments</p>
 </div>
 

@@ -43,7 +43,7 @@ In **G**radient **R**eversal **A**gainst **D**iscrimination (`GRAD`), samples co
 In other words, the training objective strives to build a feature representation of $$x$$ that is good enough to predict the correct label $$y$$ but such that $$a_p$$ cannot easily be deduced from it.
 
 <div class="figure">
-<img src="/images/posts/model_GRAD.jpg">
+<img alt="Features extracted from the input feed a target branch and an attribute branch; the gradient of the attribute branch is reversed" src="/images/posts/model_GRAD.jpg">
 <p><b>Figure:</b>  Diagram of <code>GRAD</code> architecture. Red connection indicates normal forward propagation, but back-propagation will reverse the signs.</p>
 </div>
 

@@ -24,7 +24,7 @@ year: 2018
 This paper introduces the _Procedurally Generated Matrices_ (PGM) dataset. It is based on _Raven’s Progressive Matrices (RPM)_ introduced by psychologist John Raven in 1936. Given an incomplete _3x3_ matrix (missing the bottom right panel), the goal is to complete the matrix with an image picked _out of 8 candidates_. Typically, several candidates are plausible but the subject has to select the one with the strongest justification.
 
 <div class="figure">
-<img src="/images/posts/marinn.png">
+<img alt="A puzzle of nine panels with one missing and eight possible answers, next to examples of unary, binary and ternary relations" src="/images/posts/marinn.png">
 <p><b>Figure:</b>  An example of PGM (<b>left</b>)) and depiction of relation types (<b>right</b>)</p>
 </div>
 

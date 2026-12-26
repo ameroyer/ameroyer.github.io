@@ -36,7 +36,9 @@ const paper = (start: string) => {
 <section id="cv" class="band wrap">
   <div class="head">
     <Heading id="cv">CV</Heading>
-    <a href="/files/Royer_Amelie_CV.pdf">Download as PDF</a>
+    <a class="pdf" href="/files/Royer_Amelie_CV.pdf" download="Royer_Amelie_CV.pdf">
+      <span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" /></svg></span>Download PDF
+    </a>
   </div>
   <div class="cols">
     {groups.map(([name, rows]) => (
@@ -67,6 +69,20 @@ const paper = (start: string) => {
 
 <style>
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 32px; margin-bottom: 44px; }
+  .pdf { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 600; }
+  .mark { position: relative; flex: none; width: 17px; height: 17px; color: var(--rose); }
+  .mark svg { display: block; transition: opacity 0.2s, scale 0.2s; }
+  /* On hover, as in Email.astro: a rose blooms over the arrow, and a sword is drawn from it under the words */
+  .pdf.duelling .mark > svg:first-child { opacity: 0; scale: 0.3; }
+  .pdf :global(.rose) { position: absolute; inset: -4px; width: 25px; height: 25px; animation: bloom 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  .pdf :global(.rose.closing) { animation: fold 0.28s ease-in both; }
+  .pdf :global(.sword) {
+    position: absolute; left: 20px; bottom: 5px; width: calc(100% - 44px); height: 3px; pointer-events: none;
+    background: linear-gradient(#fff, #aeb6c8); box-shadow: 0 0 7px #f3a6c0;
+    animation: draw 0.7s 0.3s ease-in-out both, vanish 0.5s 1.15s ease-in both;
+  }
+  .pdf :global(.sword svg) { position: absolute; left: calc(100% - 4px); top: 50%; margin-top: -9px; animation: appear 0.15s 0.3s both; }
+  @keyframes fold { to { transform: scale(0) rotate(-200deg); } }
   .cols { display: grid; gap: 64px; }
   h3 { font: 400 1.7rem/1.2 var(--display); margin: 0 0 24px; }
   ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
@@ -75,8 +91,47 @@ const paper = (start: string) => {
   .when { color: var(--rose); font-weight: 600; }
   h4 { font: 600 1.15rem/1.35 var(--body); margin: 0; }
   .text { max-width: 72ch; color: var(--muted); margin-top: 4px; }
-  .text :global(strong) { color: var(--ink); font-weight: 600; }
+  .text :global(strong) { color: var(--violet); font-weight: inherit; }
   .papers { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 6px; }
   .papers a { text-decoration: none; }
   @media (max-width: 480px) { ol li { gap: 14px; } }
 </style>
+
+<script>
+  import { magic } from '../data/site';
+  import { petals } from '../scripts/petals';
+
+  const link = document.querySelector<HTMLAnchorElement>('.pdf')!;
+  const mark = link.querySelector<HTMLElement>('.mark')!;
+  const duel = document.querySelector<HTMLTemplateElement>('.duel');   // the rose and sword of Email.astro
+  if (magic && duel && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let rose: Element | undefined, sword: Element | undefined, burst = 0, at = '';
+    addEventListener('pointermove', (e) => (at = `${e.clientX},${e.clientY}`), { passive: true });
+
+    const start = () => {
+      if (rose) return;
+      mark.querySelector('.rose')?.remove();   // still folding from last time
+      [rose, sword] = [...(duel.content.cloneNode(true) as DocumentFragment).children];
+      mark.append(rose);
+      link.append(sword);
+      link.classList.add('duelling');
+      petals(link, 2, 0, 24);                                                        // as the rose opens
+      burst = window.setTimeout(() => { petals(link, 5, 24, link.offsetWidth); }, 1200);   // as the sword comes apart
+    };
+    const stop = () => {
+      if (!rose || link.matches(':hover, :focus-visible')) return;
+      clearTimeout(burst);
+      sword?.remove();
+      link.classList.remove('duelling');
+      const folding = rose;
+      folding.classList.add('closing');
+      setTimeout(() => folding.remove(), 280);
+      rose = sword = undefined;
+    };
+    // Not when the page scrolls under a still mouse
+    link.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && at && at !== `${e.clientX},${e.clientY}`) start(); });
+    link.addEventListener('pointerleave', stop);
+    link.addEventListener('focus', () => { if (link.matches(':focus-visible')) start(); });
+    link.addEventListener('blur', stop);
+  }
+</script>

@@ -71,7 +71,7 @@ Given an input tensor of size $$s \times s \times c$$, the squeezing operator ta
 The final pipeline consists in $$L$$ levels that operate on different scales: each level is composed of $$K$$ flow steps and a final squeezing operation.
 
 <div class="figure">
-<img src="/images/posts/glow.png">
+<img alt="One step of flow (actnorm, invertible 1x1 convolution, affine coupling) and the multi-scale architecture that repeats it" src="/images/posts/glow.png">
 <p><b>Figure:</b> Overview of the multi-layer <code>GLOW</code> architecture.</p>
 </div>
 

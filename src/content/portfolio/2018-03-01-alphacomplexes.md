@@ -18,7 +18,7 @@ In this post, I will focus on the 2D case for simplicity and introduce <span cla
 We will see that Alpha Complexes are a subset of the Delaunay Triangulation and that they are able to preserve topological information from the initial shape: Contrary to the Delaunay triangulation, it can generates meshes with holes thanks to a <span class="keyword">radius constraint</span>.
 
 <div class="img-row">
-<img src="/notebooks/2016_08_01_AlphaComplexes/animation2.gif" width="45%"><img src="/notebooks/2016_08_01_AlphaComplexes/intro.png" width="45%">
+<img alt="Animation of a restricted Voronoi diagram and its alpha complex growing on points in the shape of the Eiffel Tower" src="/notebooks/2016_08_01_AlphaComplexes/animation2.gif" width="45%"><img alt="Zebra stripes in four steps: input image, sampled points, restricted Voronoi diagram and alpha complex" src="/notebooks/2016_08_01_AlphaComplexes/intro.png" width="45%">
 </div>
 
 ## <i class="fas fa-circle" style="font-size:12px"></i> <i class="fas fa-circle-notch" style="font-size:12px"></i> <i class="fas fa-circle-notch" style="font-size:12px"></i> Basics: The convex hull
@@ -41,7 +41,7 @@ def generate_cloud_from_image(N, image):
 ```
 
 <div style="text-align:center">
-<img src="/notebooks/2016_08_01_AlphaComplexes/samples.png">
+<img alt="Points sampled inside three shapes: the letter R, the Eiffel Tower and a play button in a circle" src="/notebooks/2016_08_01_AlphaComplexes/samples.png">
 </div>
 
 ### The convex hull
@@ -49,9 +49,9 @@ def generate_cloud_from_image(N, image):
 A first possible very simple meshing algorithm is to take the convex hull of the points cloud. The <span class="keyword">convex hull</span> of a point set is simply the tightest convex set that contains the whole set. While simple to build, this model is heavily constrained by the convex requirement, and is a bad approximation for any shape displaying non-convex features.
 
 <div class="img-row">
-<img src="/notebooks/2016_08_01_AlphaComplexes/convexhull1.png" style="max-width:30%">
-<img src="/notebooks/2016_08_01_AlphaComplexes/convexhull.png" style="max-width:30%">
-<img src="/notebooks/2016_08_01_AlphaComplexes/convexhull2.png" style="max-width:30%">
+<img alt="Convex hull of the letter R points: the outline of the letter is lost" src="/notebooks/2016_08_01_AlphaComplexes/convexhull1.png" style="max-width:30%">
+<img alt="Convex hull of the Eiffel Tower points: close to a plain triangle" src="/notebooks/2016_08_01_AlphaComplexes/convexhull.png" style="max-width:30%">
+<img alt="Convex hull of the play button points: a single rounded outline" src="/notebooks/2016_08_01_AlphaComplexes/convexhull2.png" style="max-width:30%">
 </div>
 
 ## <i class="fas fa-circle" style="font-size:12px"></i> <i class="fas fa-circle" style="font-size:12px"></i> <i class="fas fa-circle-notch" style="font-size:12px"></i> The Delaunay triangulation
@@ -114,7 +114,7 @@ for i, q in enumerate(neighbours):
 ```
 
 <div style="text-align:center">
-<img src="/notebooks/2016_08_01_AlphaComplexes/delaunay.png">
+<img alt="Points of the letter R, their Voronoi diagram, and their Delaunay triangulation, which fills the holes of the letter" src="/notebooks/2016_08_01_AlphaComplexes/delaunay.png">
 </div>
 
 ## <i class="fas fa-circle" style="font-size:12px"></i> <i class="fas fa-circle" style="font-size:12px"></i> <i class="fas fa-circle" style="font-size:12px"></i> Alpha Complexes
@@ -134,7 +134,7 @@ In order to build the restricted Voronoi diagram, we need to start from the init
 The first two easy cases are when the line segment of the diagram, [p, q] is fully inside or fully outside the circle.
 
 <div class="img-row">
-<img src="/notebooks/2016_08_01_AlphaComplexes/case1.png" width="40%"> <img src="/notebooks/2016_08_01_AlphaComplexes/case2.png" width="40%">
+<img alt="Case 1: the segment from p to q lies inside the circle" src="/notebooks/2016_08_01_AlphaComplexes/case1.png" width="40%"> <img alt="Case 2: the segment from p to q lies outside the circle" src="/notebooks/2016_08_01_AlphaComplexes/case2.png" width="40%">
 </div>
 
 ```python
@@ -172,7 +172,7 @@ return [], False, False
 When the segment does intersect with the circle, we need to take into consideration whether it intersects from the "left", from the "right" or from both sides (here we order the segment extremities by increasing order of their x-coordinate).
 
 <div class="img-row">
-<img src="/notebooks/2016_08_01_AlphaComplexes/case3.png" width="30%"> <img src="/notebooks/2016_08_01_AlphaComplexes/case4.png" width="30%"> <img src="/notebooks/2016_08_01_AlphaComplexes/case5.png" width="30%">
+<img alt="Case 3: p is outside the circle, so the segment is cut on the left at p'" src="/notebooks/2016_08_01_AlphaComplexes/case3.png" width="30%"> <img alt="Case 4: q is outside the circle, so the segment is cut on the right at q'" src="/notebooks/2016_08_01_AlphaComplexes/case4.png" width="30%"> <img alt="Case 5: p and q are both outside the circle, so the segment is cut on both sides at p' and q'" src="/notebooks/2016_08_01_AlphaComplexes/case5.png" width="30%">
 </div>
 
 ```python
@@ -239,11 +239,11 @@ if len(incident_edges) == 3:
 ```
 
 <div style="text-align:center; margin-bottom:40px">
-<img src="/notebooks/2016_08_01_AlphaComplexes/alphacomplexes.png">
+<img alt="Points of the letter R, their restricted Voronoi diagram, and their alpha complex, which keeps the holes of the letter" src="/notebooks/2016_08_01_AlphaComplexes/alphacomplexes.png">
 </div>
 
 <div style="text-align:center">
-<img src="/notebooks/2016_08_01_AlphaComplexes/comparison.png">
+<img alt="Play button points: the Delaunay triangulation fills the whole disc, while the alpha complex keeps the ring and the button apart" src="/notebooks/2016_08_01_AlphaComplexes/comparison.png">
 </div>
 
 ## <i class="fa fa-laptop"></i> Demo
@@ -253,5 +253,5 @@ The main observation is that by tuning the radius constraint correctly, we can o
 To highlight this, I also generate an animation of the restricted Voronoi diagram and the alpha complex for growing value of $$r$$. For very small $$r$$, no cells collide and the complex is equal to the point cloud; Inversely for large $$r$$, the complex collapses to the Delaunay Triangulation. For values in between, we get different density meshes of the cloud.
 
 <div style="text-align:center">
-<img src="/notebooks/2016_08_01_AlphaComplexes/animation.gif">
+<img alt="Animation of a restricted Voronoi diagram and its alpha complex as the radius grows, on points sampled from a round logo" src="/notebooks/2016_08_01_AlphaComplexes/animation.gif">
 </div>

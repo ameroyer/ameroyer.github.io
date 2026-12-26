@@ -60,6 +60,7 @@ const { logo = false } = Astro.props;   // logo: no word next to the envelope
 
 <script>
   import { magic } from '../data/site';
+  import { petals } from '../scripts/petals';
 
   const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -67,18 +68,6 @@ const { logo = false } = Astro.props;   // logo: no word next to the envelope
     const box = button.parentElement!;
     const lively = () => magic && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     let busy = false;
-
-    const petals = (count: number, from: number, to: number, time = 1.2) => {
-      const r = box.getBoundingClientRect();
-      for (let i = 0; i < count; i++) {
-        const p = document.createElement('i');
-        p.className = 'petal';
-        p.style.cssText = `left:${scrollX + r.left + from + Math.random() * (to - from)}px;top:${scrollY + r.top + Math.random() * r.height}px;`
-          + `--s:${7 + Math.random() * 6}px;--r:${Math.random() * 360}deg;--x:${Math.random() * 70 - 40}px;--t:${time * (1 + Math.random() * 0.9)}s`;
-        p.addEventListener('animationend', () => p.remove());
-        document.body.append(p);
-      }
-    };
 
     const show = async () => {
       if (busy) return;
@@ -109,9 +98,9 @@ const { logo = false } = Astro.props;   // logo: no word next to the envelope
       if (lively()) {
         cover.className = 'writing';
         box.append(sword);
-        petals(5, 0, 24);                       // as the rose opens
+        petals(box, 2, 0, 24);                       // as the rose opens
         await wait(1700);
-        petals(14, 24, box.offsetWidth);        // as the sword comes apart
+        petals(box, 5, 24, box.offsetWidth);        // as the sword comes apart
         await wait(600);
         sword.remove();
         cover.className = '';
@@ -124,7 +113,7 @@ const { logo = false } = Astro.props;   // logo: no word next to the envelope
       busy = true;
       if (lively()) {
         cover.className = 'closing';
-        petals(6, 0, box.offsetWidth, 0.5);
+        petals(box, 2, 0, box.offsetWidth, 0.5);
         await wait(280);
       }
       cover.replaceWith(button);

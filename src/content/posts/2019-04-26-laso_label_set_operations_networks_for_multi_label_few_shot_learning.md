@@ -25,7 +25,7 @@ The proposed method consists in manipulating the *semantic content* of the train
 
 
 <div class="figure">
-<img src="/images/posts/laso.png">
+<img alt="A tiger in a cage, minus what a caged hen and a caged rabbit have in common, equals a tiger in the wild" src="/images/posts/laso.png">
 <p><b>Figure:</b>  LaSO manipulates the semantic content of the data for better generalization. Suppose you wish to build a <i>multi-label classifier</i> for wild animals. You go to a zoo and take a <i>few photos</i> of each animal. But alas, all of the animals are caged <b>(a)</b> and this few-shot trained classifier is likely to have some difficulty with the <i>generalization</i> to animals in the wild <b>(c)</b>. Note that in this case, the label ‘caged’ is not even part of the label vocabulary, which only contains animals</p>
 </div>
 
@@ -63,7 +63,7 @@ $$
 
 
 <div class="figure">
-<img src="/images/posts/laso_model.png">
+<img alt="LaSO model: features of two images go through intersection, union and subtraction networks, then a classifier, with classification and reconstruction losses" src="/images/posts/laso_model.png">
 <p><b>Figure:</b>  Summary of the LaSO model. Extracted features `\phi(x) = F_x` and `\phi(y) = F_y` are combined by MLPs `M^{\mbox{op}}` to emulate classical set operations on the label space. The resulting new samples are fed to a multi-label classifier (top right part), with the original samples. The bottom right part corresponds to the regularization losses. </p>
 </div>
 

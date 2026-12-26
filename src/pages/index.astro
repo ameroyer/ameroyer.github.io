@@ -26,7 +26,7 @@ import { profiles } from '../data/profiles';
           computer vision, and a Masters in CS from École normale supérieure de Rennes (2015).
         </p>
         <p class="profiles">
-          {profiles.map((p) => (
+          {profiles.filter((p) => !p.footer).map((p) => (
             <a href={p.href}><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d={p.icon} fill="currentColor" /></svg>{p.label}</a>
           ))}
           <Email />

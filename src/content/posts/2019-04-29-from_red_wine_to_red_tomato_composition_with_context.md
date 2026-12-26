@@ -24,7 +24,7 @@ year: 2017
 The main idea of the proposed method is to learn how to composite visual concepts (here: object categories and attributes) at the *feature-level*. Each visual concept $$c$$ is represented by a linear classifier $$\phi_c: x \mapsto\ x \cdot w_c$$ that has been trained to recognize it. The model then learns to compose such linear classifier by feeding them to a *Transformation Network*, $$T$$, which in turn outputs another classifier, which should capture the composition of the two input concepts.
 
 <div class="figure">
-<img src="/images/posts/composition_with_context.png">
+<img alt="Classifiers for large and elephant are combined by a transformation network into a classifier for large elephant" src="/images/posts/composition_with_context.png">
 <p><b>Figure:</b>  Overview of the Transformation Network. At training time, we assume access to a limited set of combinations of the primitives, each modeled by a linear classifier. The transformation network takes these classifiers as input and composes them to produce a classifier for their combination.</p>
 </div>
 

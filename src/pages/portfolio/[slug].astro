@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const { Content } = await render(item);
 const d = item.data;
-const links = [['Website', d.site], ['GitHub', d.github], ['Kaggle', d.kaggle], ['Open in Colab', d.colab], ['Download notebook', d.download]].filter(([, href]) => href);
+const links = [['GitHub', d.github], ['Docs', d.site], ['Kaggle', d.kaggle], ['Open in Colab', d.colab], ['Download notebook', d.download]].filter(([, href]) => href);
 ---
 
 <ContentLayout

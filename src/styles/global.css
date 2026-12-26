@@ -14,6 +14,7 @@
   --rose: #f3a6c0;
   --sky: #a5d4ec;
   --leaf: #a3d9b5;
+  --violet: #beb2d6;
   --amber: #f0c98d;
   --display: 'Marcellus', 'Optima', 'Palatino', serif;
   --body: 'Figtree', system-ui, sans-serif;
@@ -27,7 +28,8 @@
   --gem-portfolio: #f0c052;
   --gem-stickers: #e2605f;
 }
-html.light {
+/* Embedded GitHub code is always on white, so it takes the light colours in both themes */
+html.light, .gist {
   --foil: linear-gradient(100deg, #e5127d, #f07000, #0a9f52, #0b7df0, #8a35f0, #e5127d);
   color-scheme: light;
   --ground: #fdfcfc;
@@ -42,6 +44,7 @@ html.light {
   --rose: #a92c60;
   --sky: #20628a;
   --leaf: #2c7a4b;
+  --violet: #6741a5;
   --amber: #96570a;
 }
 

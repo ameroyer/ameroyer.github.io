@@ -24,7 +24,7 @@ year: 2019
 
 
 <div class="figure">
-<img src="/images/posts/neurolearner.png">
+<img alt="The model: objects in the image become visual representations, the question is parsed into a program, and symbolic reasoning gives the answer" src="/images/posts/neurolearner.png">
 <p><b>Figure:</b> The Neuro-Symbolic Concept Learner aims to learn jointly a vocabulary of visual concepts, semantic embedding of question sentences, and how to execute them.</p>
 </div>
 

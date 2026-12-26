@@ -8,7 +8,7 @@ thumb: /images/thumbs/portfolio/deepimageprior.png
 twitter_summary: "A Keras/TensorFlow 2 implementation of Deep Image Prior and Deep Decoder for image restoration."
 ---
 
-This notebook discusses/summarizes the [Deep Image Prior](https://ameroyer.github.io/image%20analsys/deep_image_prior/) and a closely related follow-up work, [the deep decoder](https://arxiv.org/abs/1810.03982), in `Tensorflow 2`/`keras`. This is an updated and simplified version of a `tf v1` code repository I uploaded some time ago [on github](https://github.com/ameroyer/tf_deep_decoder). For a more complete review of the paper, see also the [reading notes](https://ameroyer.github.io/image%20analsys/deep_image_prior/).
+This notebook discusses/summarizes the [Deep Image Prior](/notes/2019-05-14-deep_image_prior/) and a closely related follow-up work, [the deep decoder](https://arxiv.org/abs/1810.03982), in `Tensorflow 2`/`keras`. This is an updated and simplified version of a `tf v1` code repository I uploaded some time ago [on github](https://github.com/ameroyer/tf_deep_decoder). For a more complete review of the paper, see also the [reading notes](/notes/2019-05-14-deep_image_prior/).
 
 <span class="pros">Pros (+)</span>
 
@@ -50,7 +50,7 @@ def get_inpainted_img(img, mask_size=0.25):
     return img_noisy, mask
 ```
 
-![png](/images/posts/deepimageprior/output_4_0.png)
+![A photo of a cat and its input for three tasks: denoising, inpainting and super-resolution](/images/posts/deepimageprior/output_4_0.png)
 
 ### Neural networks as regularizers ?
 
@@ -287,39 +287,39 @@ def deep_decoder(input_shape,
 
 ### Denoising
 
-![png](/images/posts/deepimageprior/output_17_0.png)
+![Noisy photo of a cat next to the clean original](/images/posts/deepimageprior/output_17_0.png)
 
 <input type="checkbox" id="denoise_dip">
 <label class="long_result" for="denoise_dip">Deep Image Prior results</label>
-<img class="long_result" src="/images/posts/deepimageprior/output_19_3.png">
+<img alt="Denoising with Deep Image Prior: training curves, input, original and output (PSNR 30.09)" class="long_result" src="/images/posts/deepimageprior/output_19_3.png">
 
 <input type="checkbox" id="denoise_dd">
 <label class="long_result" for="denoise_dd">Deep Decoder results</label>
-<img class="long_result" src="/images/posts/deepimageprior/output_21_3.png">
+<img alt="Denoising with Deep Decoder: training curves, input, original and output (PSNR 30.10)" class="long_result" src="/images/posts/deepimageprior/output_21_3.png">
 
 ### Inpainting (text)
 
-![png](/images/posts/deepimageprior/output_23_1.png)
+![Photo of a cat covered with text and scribbles, the original, and the mask](/images/posts/deepimageprior/output_23_1.png)
 
 <input type="checkbox" id="inpaint_small_dip">
 <label class="long_result" for="inpaint_small_dip">Deep Image Prior results</label>
-<img class="long_result" src="/images/posts/deepimageprior/output_25_3.png">
+<img alt="Removing the text with Deep Image Prior: training curves, input, original and output (PSNR 31.61)" class="long_result" src="/images/posts/deepimageprior/output_25_3.png">
 
 <input type="checkbox" id="inpaint_small_dd">
 <label class="long_result" for="inpaint_small_dd">Deep Decoder results</label>
-<img class="long_result" src="/images/posts/deepimageprior/output_27_3.png">
+<img alt="Removing the text with Deep Decoder: training curves, input, original and output (PSNR 32.82)" class="long_result" src="/images/posts/deepimageprior/output_27_3.png">
 
 ### Inpainting (hole)
 
-![png](/images/posts/deepimageprior/output_29_0.png)
+![Photo of a cat with a square hole over one eye, the original, and the mask](/images/posts/deepimageprior/output_29_0.png)
 
 <input type="checkbox" id="inpaint_hole_dip">
 <label class="long_result" for="inpaint_hole_dip">Deep Image Prior results</label>
-<img class="long_result" src="/images/posts/deepimageprior/output_31_3.png">
+<img alt="Filling the hole with Deep Image Prior: training curves, input, original and output, where the filled area is blurry (PSNR 28.42)" class="long_result" src="/images/posts/deepimageprior/output_31_3.png">
 
 <input type="checkbox" id="inpaint_hole_dd">
 <label class="long_result" for="inpaint_hole_dd">Deep Decoder results</label>
-<img class="long_result" src="/images/posts/deepimageprior/output_33_3.png">
+<img alt="Filling the hole with Deep Decoder: training curves, input, original and output, where the filled area shows artefacts (PSNR 26.98)" class="long_result" src="/images/posts/deepimageprior/output_33_3.png">
 
 ## <i class="fas fa-file-archive"></i> Deep Decoder for Compression
 
@@ -331,4 +331,4 @@ Therefore, the deep decoder can be used as a compression scheme by training the 
     Deep Decoder (including input z): 86528 parameters
     Compression rate: 9.088757396449704
 
-![png](/images/posts/deepimageprior/output_35_4.png)
+![Compression with Deep Decoder: training curves, input and output, which look alike (PSNR 31.25)](/images/posts/deepimageprior/output_35_4.png)

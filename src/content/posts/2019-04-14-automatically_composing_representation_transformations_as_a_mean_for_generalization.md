@@ -36,7 +36,7 @@ The loss is back-propagated through the functions $$f$$, and the controller is t
 An additional important training scheme is the use of _curriculum learning_ i.e., start by learning small transformations and then consider more complex compositions, increasing the state space little by little.
 
 <div class="figure">
-<img src="/images/posts/crl.png">
+<img alt="Three views of the model: the loop between controller and evaluator, a finite state machine, and the unrolled sequence of modules" src="/images/posts/crl.png">
 <p><b>Figure:</b> <b>(top-left)</b> <code>CRL</code> is a symbiotic relationship between a
 controller and evaluator: the controller selects a module `m` given an intermediate representation `x` and the
 evaluator applies `m` on `x` to create a new representation. <b>(bottom-left)</b> <code>CRL</code> dynamically learns the

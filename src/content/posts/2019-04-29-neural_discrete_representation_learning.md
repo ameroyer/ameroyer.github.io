@@ -45,7 +45,7 @@ $$
 In practice, the authors use a categorical _uniform prior_ for the latent codes, meaning the KL divergence is constant and the objective reduces to the reconstruction loss.
 
 <div class="figure">
-<img src="/images/posts/vqvae.png">
+<img alt="VQ-VAE model: the encoder output is replaced by the nearest vectors of an embedding space, then decoded" src="/images/posts/vqvae.png">
 <p><b>Figure:</b>  A figure describing the <code>VQ-VAE</code> (<b>left</b>). Visualization of the embedding space (<b>right</b>)). The output of the encoder z(x) is mapped to the nearest point. The gradient (in <span style="color:red">red</span>) will push the
 encoder to change its output, which could alter the configuration, hence the code assignment, in the next forward pass.</p>
 </div>

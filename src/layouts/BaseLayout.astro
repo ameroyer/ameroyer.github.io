@@ -79,22 +79,24 @@ const fullTitle = title === 'Amélie Royer' ? title : `${title} — Amélie Roye
       a.rel = 'noopener';
     });
 
-    // A few sparkles around the text link the mouse lands on (not the small links under a title; the top navigation has its own effect)
+    // A few sparkles around the text link the mouse lands on (fewer and smaller in the CV, none on the small links under a title; the top navigation and Download PDF have their own effects)
     if (magic && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       let at = '';   // where the mouse itself last went
       addEventListener('pointermove', (e) => (at = `${e.clientX},${e.clientY}`), { passive: true });
-      document.querySelectorAll<HTMLElement>('a[href]:not(.pic, [data-section], #top a, #papers summary a, #cv ol a, .links a, .logos a)').forEach((a) => {
+      document.querySelectorAll<HTMLElement>('a[href]:not(.pic, .pdf, [data-section], #top a, #papers summary a, .links a, .logos a)').forEach((a) => {
         a.addEventListener('pointerenter', (e) => {
           // Same spot as before: the page scrolled under a still mouse, so nobody is pointing at this link
           if (e.pointerType !== 'mouse' || !at || at === `${e.clientX},${e.clientY}`) return;
           // A wrapped link has one box per line: use the one under the mouse
           const boxes = [...a.getClientRects()];
           const r = boxes.find((b) => e.clientY >= b.top && e.clientY <= b.bottom) ?? boxes[0];
+          const small = a.matches('#cv ol a');
+          const spots = small ? [[0.12, 0], [0.6, 1], [1, 0.2]] : [[0, 0.1], [0.35, 1], [0.7, 0], [1, 0.85]];
           const tint = getComputedStyle(a).getPropertyValue('--rose');
-          [[0, 0.1], [0.35, 1], [0.7, 0], [1, 0.85]].forEach(([x, y], i) => {
+          spots.forEach(([x, y], i) => {
             const s = document.createElement('i');
             s.className = 'spark';
-            s.style.cssText = `--tint:${tint};left:${scrollX + r.left - 5 + x * (r.width + 10)}px;top:${scrollY + r.top + y * r.height}px;--s:${8 + Math.random() * 7}px;animation-delay:${i * 70}ms`;
+            s.style.cssText = `--tint:${tint};left:${scrollX + r.left - 5 + x * (r.width + 10)}px;top:${scrollY + r.top + y * r.height}px;--s:${small ? 5 + Math.random() * 2 : 8 + Math.random() * 7}px;animation-delay:${i * 70}ms`;
             s.addEventListener('animationend', () => s.remove());
             document.body.append(s);
           });

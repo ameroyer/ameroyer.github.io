@@ -38,7 +38,7 @@ The _objects_ are the basic elements of the relational process we want to model.
 - **Sequence of images.** In that case, each image is first fed through a feature extractor and the resulting embedding is used as an object. The goal is to model relations between images across the sequence.
 
 <div class="figure">
-<img src="/images/posts/relation_network.png">
+<img alt="Relation network: pairs of objects from the image features, joined with the question, go through one MLP, are summed, then go through another" src="/images/posts/relation_network.png">
 <p><b>Figure:</b> Example of applying the Relation Network for <b>Visual Question Answeting</b>. Questions are processed with an <code>LSTM</code> to produce a question embedding, and images are processed with a <code>CNN</code> to produce a set of objects for the <code>RN</code>.</p>
 </div>
 

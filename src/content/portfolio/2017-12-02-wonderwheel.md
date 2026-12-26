@@ -17,7 +17,7 @@ Finally, I generate the histogram at different stages of blurriness of the image
 
 <div style="display:flex; gap:20px; justify-content:center; align-items:flex-start; margin:20px 0; overflow-x:auto;">
 <div style="width:444px; height:444px; position:relative; top:10px; left:0px; flex-shrink:0;">
-<img style="border-radius: 50%; border: 0; top: 122px; left:122px; height: 200px; width:200px; position:absolute; margin:0;" src="/notebooks/2017_12_02_wonderwheel/images/image2.jpeg">
+<img alt="A neon-lit Japanese street at night, reflected on the wet ground" style="border-radius: 50%; border: 0; top: 122px; left:122px; height: 200px; width:200px; position:absolute; margin:0;" src="/notebooks/2017_12_02_wonderwheel/images/image2.jpeg">
 
 <div class ="frame">
     <div class="bar" id="bar0_black"></div>
@@ -261,7 +261,7 @@ Finally, I generate the histogram at different stages of blurriness of the image
 </div>
 
 <div style="width:444px; height:444px; margin-bottom:25px; top:10px; position:relative; flex-shrink:0;">
-    <img style="border-radius: 50%; border: 0; top: 122px; left:122px; height: 200px; width:200px; position:absolute; margin:0;" src="/notebooks/2017_12_02_wonderwheel/images/image3.jpeg">
+    <img alt="A tray of sushi with chopsticks and soy sauce" style="border-radius: 50%; border: 0; top: 122px; left:122px; height: 200px; width:200px; position:absolute; margin:0;" src="/notebooks/2017_12_02_wonderwheel/images/image3.jpeg">
 
 <div class ="frame">
    <div class="bar2_" id="bar2_0_black"></div>
@@ -547,7 +547,7 @@ data['colors'].append(color)
 ```
 
 <div style="text-align:center">
-	<img src="/notebooks/2017_12_02_wonderwheel/matprotlib_preview.png">
+	<img alt="The night street photo next to its histogram by hue, with separate rows for coloured, white and black pixels" src="/notebooks/2017_12_02_wonderwheel/matprotlib_preview.png">
 </div>
 
 ## <i class="fa fa-paint-brush"></i> Visualization

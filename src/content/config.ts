@@ -29,6 +29,8 @@ const portfolio = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    // Newest first in the portfolio; set this to place a card as if it had another date
+    sort_as: z.coerce.date().optional(),
     kind: z.enum(['tool', 'explainer', 'quest']),
     label: z.string().optional(),
     // Cut-out logo in public/images/logos (without .webp) and the colour behind it

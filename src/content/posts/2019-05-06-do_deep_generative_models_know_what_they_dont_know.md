@@ -30,7 +30,7 @@ Three classes of generative models are considered in this paper:
 The  first experiment the authors propose is to train a generative model $$G$$ on input data $$\mathcal X$$ and use it to evaluate the likelihood on both the training domain $$\mathcal X$$ and a different domain $$\tilde{\mathcal X}$$. Their first negative result is showing that *a model trained on the CIFAR-10 dataset yields a higher likelihood when evaluated on the SVHN test dataset than on the CIFAR-10 test (or even train) split*. Interestingly, the  converse, when training on SVHN and evaluating on CIFAR, is not true. This result was consistently observed for various architectures including <span class="citations">[1]</span>, <span class="citations">[2]</span> and <span class="citations">[4]</span>, although it is of lesser effect in the `PixelCNN` case. Numerical results for the `GLOW` model are reported in **Figure 1**.
 
 <div class="figure">
-<img src="/images/posts/glow_likelihoods.png">
+<img alt="Bits per dimension of Glow models: trained on FashionMNIST, MNIST scores lower (1.833 against 2.958); trained on CIFAR-10, SVHN scores lower (2.389 against 3.464)" src="/images/posts/glow_likelihoods.png">
 <p><b>Figure 1:</b>  Testing Out-of-Distribution. Log-likelihood (expressed in bits per dimension) calculated
 from <code>GLOW</code> on MNIST, FashionMNIST, SVHN, CIFAR-10..</p>
 </div>

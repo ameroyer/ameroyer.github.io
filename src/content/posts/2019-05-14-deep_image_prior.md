@@ -58,7 +58,7 @@ However, the **structure of the network* itself effectively affects how optimiza
 To quantify this effect, the authors perform a reconstruction experiment (i.e., $$E(x) = \| x - x_0 \|$$) for different choices of the input image $$x_0$$ (***(i)**_ natural image, _**(ii)**_ same image with small perturbations, _**(iii)**_ with large perturbations, and _**(iv)**_ white noise) using a `U-Net` <span class="citations">[2]</span> inspired architecture. Experimental results show that the network descends faster to natural-looking images (case _**(i)**_ and _**(ii)**_), than to random noise (case _**(iii)**_ and _**(iv)\*\*\*).
 
 <div class="figure">
-<img src="/images/posts/dip_toyexp.png">
+<img alt="Error against iterations: fastest to drop for a natural image, then image plus noise, then shuffled image and pure noise" src="/images/posts/dip_toyexp.png">
 <p><b>Figure:</b> Learning curves for the reconstruction task using: a natural image, the same plus i.i.d. noise, the same but randomly scrambled, and white noise.</p>
 </div>
 
@@ -75,7 +75,7 @@ The method seems to _outperform most non-trained methods_, when available, (e.g.
 Additionally, the authors test the proposed prior for diagnosing neural networks by _generating natural pre-images_ for neural activations of deep layers. Qualitative images look better than other handcrafted priors (total variation) and are not biased to specific datasets as are trained methods.
 
 <div class="figure">
-<img src="/images/posts/dip_full.png">
+<img alt="Super-resolution of a zebra: ground truth, trained SRResNet, blurry bicubic, and the sharper untrained deep prior" src="/images/posts/dip_full.png">
 <p><b>Figure:</b> Example comparison between the proposed Deep Image Prior and various baselines for the task of Super-Resolution.</p>
 </div>
 

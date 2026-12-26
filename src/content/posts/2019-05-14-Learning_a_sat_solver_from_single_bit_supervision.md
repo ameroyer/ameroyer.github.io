@@ -80,7 +80,7 @@ In practice, the `NeuroSAT` model is trained with embeddings of dimension 128 an
 It also can generalize to _larger problems_, although it requires to increase the number of message passing iterations. However the classification performance significantly decreases (e.g. 25% for 200 variables) and the number of iterations _linearly scales_ with the number of variables (at least in the paper experiments).
 
 <div class="figure img-row">
-<img style="width:30%" src="/images/posts/neurosat1.png"> <img style="width:69%" src="/images/posts/neurosat2.png">
+<img alt="Problems solved against number of iterations: close to 100% with 40 variables, about 30% with 200" style="width:30%" src="/images/posts/neurosat1.png"> <img alt="Votes of each literal over the iterations: pale at first, then suddenly all strongly red" style="width:69%" src="/images/posts/neurosat2.png">
 <p><b>Figure:</b> <b>(left)</b> Success rate of a <code>NeuroSAT</code> model trained on 40 variables for test set involving formulas with up to 200 variables, as a function of the number of message-passing iterations. <b>(right)</b> The sequence of literal votes across message-passing iterations on a satisfiable formula. The vote matrix is reshaped such that each row contains the votes for a literal and its negated counterpart. For several iterations, most literals vote unsat with low confidence (<span style="color: lightblue">light blue</span>). After a few iterations, there is a phase transition and all literals vote sat with very high confidence (<span style="color: red">dark red</span>), until convergence. </p>
 </div>
 

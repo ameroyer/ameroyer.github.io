@@ -108,7 +108,7 @@ Augmented with the gradient reversal layer, the final model is trained by minimi
 
 
 <div class="figure">
-<img src="/images/posts/dann.png">
+<img alt="DANN: a feature extractor feeds a label predictor and, through a gradient reversal layer, a domain classifier" src="/images/posts/dann.png">
 <p><b>Figure:</b> The proposed architecture includes a <span style="color: green">deep feature extractor</span> and a <span style="color: blue">deep label predictor</span>.
 Unsupervised domain adaptation is achieved by adding a <span style="color: fuchsia">domain classifier</span> connected to the feature extractor via a gradient reversal layer that multiplies
 the gradient by a certain negative constant during backpropagation. </p>
@@ -139,7 +139,7 @@ The main shortcomings of the method are that **(i)** all experiments deal with o
 
 
 <div class="figure">
-<img src="/images/posts/dann_mnist_embeddings.png">
+<img alt="Features of two domains, red and blue: apart before adaptation, mixed after it" src="/images/posts/dann_mnist_embeddings.png">
 <p><b>Figure:</b> <code>t-SNE</code> projections of the embeddings for the <span style="color: blue">source</span> (MNIST) and <span style="color: red">target</span> (SVHN) datasets without (<b>left</b>) and with (<b>right</b>) <code>DANN</code> adaptation. </p>
 </div>
 

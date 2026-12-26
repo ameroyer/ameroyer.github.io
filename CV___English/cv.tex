@@ -1,0 +1,106 @@
+% Compile with XeLaTeX. The design lives in single-page-resume.cls.
+\documentclass{single-page-resume}
+\begin{document}
+
+\cvheader{Amélie Royer}{Research Scientist at Kyutai, Paris}{%
+  \contact{\faEnvelope}{mailto:amelie@kyutai.org}{amelie@kyutai.org}\hfill
+  \contact{\faGlobe}{https://ameroyer.github.io}{ameroyer.github.io}\hfill
+  \contact{\faGoogleScholar}{https://scholar.google.com/citations?user=P9-oT8AAAAAJ}{Scholar}\hfill
+  \contact{\faGithub}{https://github.com/ameroyer}{ameroyer}\hfill
+  \contact{\faLinkedin}{https://www.linkedin.com/in/am\%C3\%A9lie-royer-aa4582168/}{LinkedIn}\hfill
+  \contact{\faXTwitter}{https://x.com/royaleerieme}{royaleerieme}\hfill
+  \contact{\faKaggle}{https://www.kaggle.com/ameroyer}{ameroyer}}
+
+%%%%%%%%%%%%%%%% Narrow column %%%%%%%%%%%%%%%%
+\begin{minipage}[t]{0.265\textwidth}
+
+\section{Skills}
+\side{Research}{Vision-language and speech-text models, world models, distillation, mixture-of-experts}
+\side{Programming}{Python, PyTorch, JAX, TensorFlow, Claude Code plugins, MCP servers}
+\side{Infrastructure}{Cluster monitoring tools, fair-share scheduling, SLURM, Ray, Git, Docker, MLflow}
+\side{Visuals and writing}{Matplotlib, Streamlit, LaTeX, Obsidian}
+\sectionend
+
+\section{Community}
+\side{Peer review}{%
+  Area Chair at ECCV'26, CVPR'27\par
+  Outstanding reviewer at NeurIPS'23–'26, CVPR'26\par
+  Regular reviewer since 2020}
+\side{Teaching}{Teaching Assistant for Deep Learning at ISTA, 2018–2020}
+\sectionend
+
+\section{Side Projects}
+\side{\linked{https://github.com/ameroyer/pepernoten}{PeperNoten}}{Turns arXiv papers into illustrated reading notes}
+\side{\linked{https://github.com/ameroyer/PRaline}{PRaline}}{Drafts first reviews of GitHub pull requests}
+\side{\linked{https://github.com/ameroyer/tamaclaudchi}{TamaClaudchi}}{Claude Code sessions as pets}
+\side{\linked{https://github.com/ameroyer/pocketpal}{PocketPal}}{Claude as a macOS voice assistant}
+\side{\linked{https://github.com/ameroyer/codenames_solo}{Codenames Solo}}{Codenames against an AI}
+\sectionend
+
+\section{Languages}
+French (native), English (fluent)\par
+German (advanced)\par
+Dutch (beginner)
+
+\end{minipage}\hfill
+%%%%%%%%%%%%%%%% Wide column %%%%%%%%%%%%%%%%
+\begin{minipage}[t]{0.69\textwidth}
+
+\section{Work}
+\entry{Kyutai, Paris}{Research Scientist}{2024 – today}
+  {Multimodal foundation models across vision, speech and text\par
+   Leading the computer vision and multimodality effort (Streaming Video LM)}
+\entry{Qualcomm AI Research, Amsterdam}{Staff Engineer}{2021 – 2024}
+  {Neural network efficiency: conditional compute, dynamic sparsity, mixture-of-experts}
+\sectionend
+
+\section{Education}
+\entry{Institute of Science and Technology Austria, Vienna}{PhD}{2015 – 2020}
+  {“Structured Representations for Computer Vision”, advised by Prof. C. H. Lampert}
+\entry{École Normale Supérieure de Rennes}{MS and BS}{2012 – 2015}
+  {Computer Science major, graduated with first-class honours}
+\sectionend
+
+\section{Internships}
+\entry{Google Brain, Zürich}{}{2020, 5 months}
+  {Knowledge distillation for transfer learning and model efficiency, advised by Lucas~Beyer and Alexander~Kolesnikov}
+\entry{Google Brain, London}{}{2017, 6 months}
+  {Unsupervised semantic style transfer with GANs, advised by Konstantinos~Bousmalis and Stephan~Gouws}
+\entry{Inria, Rennes}{}{2015, 6 months}
+  {Unsupervised clustering via random classifiers for text and audio data, advised by Vincent~Claveau and Guillaume~Gravier}
+% Left out to save space:
+% \entry{ISTA, Vienna}{}{2014, 3 months}
+%   {Adapting pre-trained classifiers to unknown test label distributions on the fly, advised by Christoph~H.~Lampert}
+% \entry{Inria, Rennes}{}{2013, 3 months}
+%   {Video retrieval using circular Fourier transforms, advised by Hervé~Jégou and Teddy~Furon}
+\sectionend
+
+\section{Selected Publications}
+\paper{arXiv}{2026}{https://arxiv.org/abs/2612.11602}
+  {MIRAGE: Unlocking Proactive Video Understanding from Image Streams}
+  {M. Böhle\eq, H. Ben Younes\eq, H. Chafik, \me}
+\paper{arXiv}{2026}{https://arxiv.org/abs/2612.07837}
+  {Beyond Pixels: Grounding Video World Models with State-Centric Information}
+  {A. Liao, V. Volhejn, \me}
+\paper{BMVC}{2026}{https://arxiv.org/abs/2611.26540}
+  {AURA: AUdio-dRiven streaming Avatar}
+  {N. Cohen, N. Dufour, \me, A. Newson, P. Pérez}
+\paper{arXiv}{2026}{https://arxiv.org/abs/2607.05352}
+  {MIRA: Multiplayer Interactive World Models with Representation Autoencoders}
+  {A. Hu, V. Volhejn, A. Ramanana Rahary, C. Mulder, […], \me{} et al.}
+\paper{CVPR}{2026}{https://arxiv.org/abs/2503.15633}
+  {Vision-Speech Models: Teaching Speech Models to Converse About Images}
+  {\me\eq, M. Böhle\eq, G. de Marmiesse, L. Mazaré et al.}
+\paper{NeurIPS}{2023}{https://arxiv.org/abs/2310.08910}
+  {Scalarization for Multi-Task and Multi-Domain Learning at Scale}
+  {\me, T. Blankevoort, B. E. Bejnordi}
+\paper{ICCV}{workshop 2023}{https://arxiv.org/abs/2307.02321}
+  {MSViT: Dynamic Mixed-Scale Tokenization for Vision Transformers}
+  {J. D. Havtorn\eq, \me\eq, T. Blankevoort, B. E. Bejnordi}
+\paper{CVPR}{oral 2022}{https://arxiv.org/abs/2106.05237}
+  {Knowledge Distillation: A Good Teacher is Patient and Consistent}
+  {L. Beyer\eq, X. Zhai\eq, \me\eq, L. Markeeva\eq, R. Anil, A. Kolesnikov\eq}
+{\color{muted}* equal contribution}
+
+\end{minipage}
+\end{document}

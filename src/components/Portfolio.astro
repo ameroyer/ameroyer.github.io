@@ -2,17 +2,19 @@
 import { getCollection } from 'astro:content';
 import Heading from './Heading.astro';
 
-const items = (await getCollection('portfolio')).sort((a, b) => +b.data.date - +a.data.date);
+const place = ({ data }) => +(data.sort_as ?? data.date);
+const items = (await getCollection('portfolio')).sort((a, b) => place(b) - place(a));
 const cards = items.map((it) => {
   const d = it.data;
   const page = it.body?.trim() ? `/portfolio/${it.slug}/` : undefined;
-  const links = [['Website', d.site], ['GitHub', d.github], ['Kaggle', d.kaggle], ['Colab', d.colab]].filter(([, h]) => h);
-  return { ...d, links, href: d.kind === 'tool' ? d.site ?? d.github ?? page : page ?? d.github };
+  // A tool's card opens its code, so its page gets a link of its own
+  const links = [['Explainer', d.kind === 'tool' && page], ['GitHub', d.github], ['Docs', d.site], ['Kaggle', d.kaggle], ['Colab', d.colab]].filter(([, h]) => h);
+  return { ...d, links, href: d.kind === 'tool' ? d.github ?? d.site ?? page : page ?? d.github };
 });
 const groups = [
-  { kind: 'tool', name: 'Tools', label: 'CuteAI', text: 'Things I built to make my days easier. The rule: a cute name, a cute look, or both.' },
-  { kind: 'explainer', name: 'Explainers', text: 'Notebooks and interactive pages that take one idea apart.' },
-  { kind: 'quest', name: 'Side Quests', text: 'Small detours, just for the fun of it.' },
+  { kind: 'tool', name: 'Tools', label: 'CuteAI', text: 'Tools I build to make my work easier. There is only one rule: A cute look.' },
+  { kind: 'explainer', name: 'Explainers', text: 'Interactive explanations with blog and code.' },
+  { kind: 'quest', name: 'Side Quests', text: 'Small random detours and fun ideas.' },
 ].map((g) => ({ ...g, cards: cards.filter((c) => c.kind === g.kind) }));
 ---
 <section id="portfolio" class="band wrap">

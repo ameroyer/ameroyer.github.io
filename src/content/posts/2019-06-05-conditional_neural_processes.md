@@ -45,7 +45,7 @@ $$
 
 
 <div class="figure">
-<img src="/images/posts/conditional_neural_processes.png">
+<img alt="Conditional neural process: observed pairs are encoded by h, aggregated into r, and used by g to predict new outputs" src="/images/posts/conditional_neural_processes.png">
 <p><b>Figure:</b> Conditional Neural Processes Architecture.</p>
 </div>
 
