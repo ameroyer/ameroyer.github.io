@@ -8,7 +8,7 @@ const cards = items.map((it) => {
   const d = it.data;
   const page = it.body?.trim() ? `/portfolio/${it.slug}/` : undefined;
   // A tool's card opens its code, so its page gets a link of its own
-  const links = [['Explainer', d.kind === 'tool' && page], ['GitHub', d.github], ['Docs', d.site], ['Kaggle', d.kaggle], ['Colab', d.colab]].filter(([, h]) => h);
+  const links = [['Explainer', d.kind === 'tool' && page], ['GitHub', d.github], ['HF demo', d.hf_demo], ['Docs', d.site], ['Kaggle', d.kaggle], ['Colab', d.colab]].filter(([, h]) => h);
   return { ...d, links, href: d.kind === 'tool' ? d.github ?? d.site ?? page : page ?? d.github };
 });
 const groups = [

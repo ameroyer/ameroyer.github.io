@@ -43,9 +43,16 @@ const portfolio = defineCollection({
     ).optional().default([]),
     thumb: z.string().optional(),
     twitter_summary: z.string().optional(),
+    // Picture in link previews, instead of the profile photo
+    share_image: z.string().optional(),
     kaggle: z.string().optional(),
     colab: z.string().optional(),
+    // Hugging Face: a live demo (Space) and a model card
+    hf_demo: z.string().optional(),
+    hf_model: z.string().optional(),
     download: z.string().optional(),
+    // Table of contents: true or false to decide, else only long pages have one (src/post.mjs)
+    toc: z.boolean().optional(),
   }),
 });
 

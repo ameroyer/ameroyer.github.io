@@ -17,17 +17,8 @@ const d = post.data;
   description={`Reading notes on "${d.title}" by ${d.author || 'unknown'}`}
   backHref="/notes/"
   backLabel="Reading notes archive"
+  meta={[[d.author, d.venue, d.year].filter(Boolean).join(', '), `Archived note, written in ${d.date.getUTCFullYear()}.`]}
+  links={[['Read the paper', d.paperurl]]}
 >
-  <header>
-    <h1>{d.title}</h1>
-    <p>{[d.author, d.venue, d.year].filter(Boolean).join(', ')}</p>
-    <p>Archived note, written in {d.date.getUTCFullYear()}. {d.paperurl && <a href={d.paperurl}>Read the paper</a>}</p>
-  </header>
   <Content />
 </ContentLayout>
-
-<style>
-  header { margin-bottom: 36px; }
-  h1 { font: 400 clamp(1.9rem, 5vw, 2.8rem)/1.1 var(--display); margin: 0 0 12px; text-wrap: balance; }
-  header p { margin: 0 0 6px; color: var(--muted); }
-</style>

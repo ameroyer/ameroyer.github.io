@@ -4,6 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { rehypeHeadingIds } from '@astrojs/markdown-remark';
+import { rehypeIcons, rehypePost } from './src/post.mjs';
 
 export default defineConfig({
   site: 'https://ameroyer.github.io',
@@ -26,6 +28,6 @@ export default defineConfig({
   },
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
+    rehypePlugins: [rehypeKatex, rehypeIcons, rehypeHeadingIds, rehypePost],
   },
 });

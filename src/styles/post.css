@@ -13,6 +13,9 @@
 }
 .post-content .pros { color: var(--leaf); font-weight: 600; }
 .post-content .cons { color: var(--rose); font-weight: 600; }
+.post-content .summary :is(p, ul) { margin-bottom: 0.6rem; }
+.post-content .summary li { margin-bottom: 0.3rem; }
+.post-content .summary > :last-child { margin-bottom: 0; }
 
 
 .post-content code {
@@ -47,8 +50,32 @@
   font-size: 2rem;
   color: var(--ink);
 }
-.post-content h2 { font: 400 1.75rem/1.2 var(--display); }
-.post-content h3 { font: 400 1.35rem/1.25 var(--display); }
+/* Main headings: an icon (src/post.mjs) and a ribbon in the site's colours */
+.post-content h2 {
+  display: flex; align-items: flex-start; gap: 0.45em;
+  font: 400 2rem/1.2 var(--display);
+  margin: 3.5rem 0 1.25rem; padding-bottom: 0.4rem;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, var(--rose), var(--amber) 25%, var(--leaf) 50%, var(--sky) 75%, transparent) 1;
+}
+.post-content h2 .icon { display: flex; flex: none; align-items: center; height: 1.2em; color: var(--rose); }
+.post-content h2 svg { width: 0.95em; height: 0.95em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.post-content h2 svg + svg { margin-left: -0.3em; }
+/* The Pólya Urn comes with its own style sheet, and its main headings are h3 */
+.post-content .idyll-root :is(h3, h4) { overflow: visible; color: var(--ink); letter-spacing: normal; text-transform: none; }
+.post-content .idyll-root :is(h3, h4)::after { content: none; }
+.post-content .idyll-root h3 {
+  font: 400 2rem/1.2 var(--display); margin: 3.5rem 0 1.25rem; padding: 0 0 0.4rem 1.15em;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, var(--rose), var(--amber) 25%, var(--leaf) 50%, var(--sky) 75%, transparent) 1;
+}
+/* Subheadings: a small star */
+.post-content h3 { position: relative; font: 400 1.45rem/1.25 var(--display); margin-top: 2.25rem; padding-left: 1.15em; }
+.post-content h3::before {
+  content: ''; position: absolute; left: 0; top: 0.24em; width: 0.75em; height: 0.75em; background: var(--rose);
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+}
+.post-content h2 + h3 { margin-top: 1.25rem; }
 /* H4 — lighter label */
 .post-content h4 {
   font-size: 1rem;
@@ -332,7 +359,26 @@
 
 /* KaTeX */
 .katex-display { overflow-x: auto; padding: 1rem 0; }
+/* Hugging Face Space: wider than the text when there is room */
+.post-content .space { display: block; width: min(1180px, 100vw - 40px); height: 640px; margin: 0 0 2rem 50%; transform: translateX(-50%); border: 1px solid var(--line); border-radius: 10px; }
+.post-content .space.accents { height: 780px; }
+
+/* Table of contents (src/post.mjs) */
+.post-content .toc { margin: 2rem 0; padding: 1rem 1.5rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; font-size: 0.95rem; line-height: 1.5; }
+.post-content .toc p { margin: 0 0 0.5rem; font: 400 1.2rem/1.2 var(--display); }
+.post-content .toc :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
+.post-content .toc > ol { columns: 2; column-gap: 2rem; }
+.post-content .toc li { margin: 0; padding: 0.15rem 0; }
+.post-content .toc > ol > li { break-inside: avoid; padding-bottom: 0.5rem; }
+.post-content .toc ul { padding-left: 1rem; }
+
 @media (max-width: 700px) {
+  .post-content .toc > ol { columns: 1; }
+  .post-content h2 { font-size: 1.7rem; }
+  .post-content h3 { font-size: 1.3rem; }
+  .post-content .space { width: 100%; height: 1160px; }
+  .post-content .space.accents { height: 1112px; }
+  .post-content :is(h2, h3) { scroll-margin-top: 50px; }   /* the menu takes two lines here */
   .post-content .equation { width: 100%; }
   .post-content p > span { max-width: 100%; }
   .post-content .katex { display: inline-block; max-width: 100%; overflow: auto hidden; vertical-align: middle; }

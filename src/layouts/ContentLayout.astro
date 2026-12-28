@@ -4,21 +4,33 @@ import BaseLayout from './BaseLayout.astro';
 interface Props {
   title: string;
   description?: string;
+  image?: string;
   backHref: string;
   backLabel: string;
+  meta: string[];
+  links?: [string, string | undefined][];
 }
 
-const { title, description, backHref, backLabel } = Astro.props;
+const { title, description, image, backHref, backLabel, meta, links = [] } = Astro.props;
+const shown = links.filter(([, href]) => href);
 ---
 
-<BaseLayout title={title} description={description} math>
+<BaseLayout title={title} description={description} image={image} math>
   <div class="page">
     <a href={backHref}>← {backLabel}</a>
+    <header>
+      <h1>{title}</h1>
+      {meta.filter(Boolean).map((line) => <p>{line}</p>)}
+      {shown.length > 0 && <p class="links">{shown.map(([label, href]) => <a href={href}>{label}</a>)}</p>}
+    </header>
     <article class="post-content"><slot /></article>
   </div>
 </BaseLayout>
 
 <style>
   .page { width: min(860px, 100% - 40px); margin-inline: auto; padding-block: 40px 96px; }
-  article { margin-top: 28px; }
+  header { margin: 28px 0 36px; }
+  h1 { font: 400 clamp(2rem, 5.5vw, 3rem)/1.1 var(--display); margin: 0 0 12px; text-wrap: balance; }
+  header p { margin: 0 0 6px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 </style>

@@ -9,7 +9,7 @@ const links = [
 ];
 ---
 <header>
-  <div class="wrap bar">
+  <div class="wrap menu">
     <a class="name" href="/#top">Amélie Royer</a>
     <nav aria-label="Sections" class:list={[magic && 'magic']}>
       {links.map(([id, label]) => (
@@ -31,7 +31,7 @@ const links = [
 
 <style>
   header { position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; gap: 28px; min-height: 60px; }
+  .menu { display: flex; align-items: center; gap: 28px; min-height: 60px; }
   .name { font: 400 1.4rem/1 var(--display); color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
   nav { display: flex; gap: clamp(14px, 3vw, 30px); }
   nav a {
@@ -66,7 +66,7 @@ const links = [
   /* The icon is where a click takes you: sun in the dark, moon in the light */
   :global(html.light) .sun, :global(html:not(.light)) .moon { display: none; }
   @media (max-width: 760px) {
-    .bar { flex-wrap: wrap; gap: 0 16px; padding-top: 6px; }
+    .menu { flex-wrap: wrap; gap: 0 16px; padding-top: 6px; }
     nav { order: 3; width: 100%; justify-content: space-between; }
   }
   @media (max-width: 359px) { nav { gap: 4px; } nav a { font-size: 0.875rem; } }

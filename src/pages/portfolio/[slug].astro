@@ -11,26 +11,17 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const { Content } = await render(item);
 const d = item.data;
-const links = [['GitHub', d.github], ['Docs', d.site], ['Kaggle', d.kaggle], ['Open in Colab', d.colab], ['Download notebook', d.download]].filter(([, href]) => href);
+const links: [string, string | undefined][] = [['GitHub', d.github], ['Docs', d.site], ['Hugging Face demo', d.hf_demo], ['Hugging Face model card', d.hf_model], ['Kaggle', d.kaggle], ['Open in Colab', d.colab], ['Download notebook', d.download]];
 ---
 
 <ContentLayout
   title={d.title}
   description={d.twitter_summary || `Portfolio project: ${d.title}`}
+  image={d.share_image}
   backHref="/#portfolio"
   backLabel="Portfolio"
+  meta={[[d.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' }), d.languages.join(', ')].filter(Boolean).join(' · ')]}
+  links={links}
 >
-  <header>
-    <h1>{d.title}</h1>
-    <p>{d.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' })} · {d.languages.join(', ')}</p>
-    {links.length > 0 && <p class="links">{links.map(([label, href]) => <a href={href}>{label}</a>)}</p>}
-  </header>
   <Content />
 </ContentLayout>
-
-<style>
-  header { margin-bottom: 40px; }
-  h1 { font: 400 clamp(2.2rem, 6vw, 3.4rem)/1.05 var(--display); margin: 0 0 12px; }
-  header p { margin: 0 0 6px; color: var(--muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-</style>

@@ -73,7 +73,7 @@ const fullTitle = title === 'Amélie Royer' ? title : `${title} — Amélie Roye
 
     // Other sites, files and project pages open in a new tab; jumps within the site stay in this one
     document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
-      const inSite = a.origin === location.origin && !/^\/(files|notebooks|portfolio\/.)/.test(a.pathname);
+      const inSite = a.origin === location.origin && (a.pathname === location.pathname || !/^\/(files|notebooks|portfolio\/.)/.test(a.pathname));
       if (inSite || !/^https?:$/.test(a.protocol)) return;
       a.target = '_blank';
       a.rel = 'noopener';

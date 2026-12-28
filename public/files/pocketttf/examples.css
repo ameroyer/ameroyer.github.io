@@ -1,0 +1,30 @@
+/* The "More examples" part of the PocketTTF post. Everything is scoped to .ptx; "PocketTTF Tall" itself is declared by figures.js. */
+@font-face{font-family:"PocketTTF Letters";src:url(PocketTTF-Letters.woff2);font-weight:300 700}
+.ptx{margin:1.5rem 0 2.5rem}
+.ptx fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ptx legend{float:left;padding:0;margin-right:8px;color:var(--muted)}
+.ptx label{position:relative;padding:7px 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:500;font-size:.95rem}
+.ptx label:has(:checked){border-color:var(--rose);color:var(--rose)}
+.ptx label:has(:focus-visible){outline:2px solid var(--link);outline-offset:3px}
+.ptx input{position:absolute;opacity:0;pointer-events:none}
+.ptx .status{min-height:1.8em;margin:12px 0 0;color:var(--muted);font-size:.95rem}
+.ptx h4{font:400 1.2rem/1.3 var(--display);margin:2.4rem 0 .3rem}
+.ptx h4+p{margin:0 0 .5rem;color:var(--muted)}
+.ptx .two{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.ptx figure{margin:0;padding:6px 0 18px;border-bottom:1px solid var(--line);min-width:0}
+/* One plain text node, no letter-spacing or text-transform, contextual alternates on: the font does the rest */
+.ptx .tall{font:400 clamp(26px,4vw,33px)/2.5 "PocketTTF Tall","PocketTTF Letters",sans-serif;margin:0;padding:0;border:0;color:var(--ink);overflow-wrap:break-word;text-wrap:balance}
+/* Plain letters, white on dark and black on light: the font's own green gradient is painted over (these colours can't be variables) */
+@font-palette-values --ptx-dark{font-family:"PocketTTF Tall";override-colors:0 #f4f2f3,1 #f4f2f3}
+@font-palette-values --ptx-light{font-family:"PocketTTF Tall";override-colors:0 #262428,1 #262428}
+.ptx .tall{font-palette:--ptx-dark}
+html.light .ptx .tall{font-palette:--ptx-light}
+.ptx:has(.bold:checked) .tall,.ptx .say .tall{font-weight:700}
+.ptx .say .tall{font-size:clamp(26px,4.6vw,38px)}
+.ptx .foot{margin-top:12px;display:flex;align-items:center;gap:12px}
+.ptx figcaption{color:var(--muted);font-size:.95rem;line-height:1.45}
+.ptx .play{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--ground);display:grid;place-items:center;--p:100%}
+.ptx .play svg{width:18px;height:18px;fill:currentColor}
+.ptx .play:hover{background:var(--rose)}
+.ptx .play[aria-busy=true]{background:conic-gradient(var(--rose) var(--p),var(--line) 0);color:var(--ink)}
+@media(max-width:700px){.ptx .two{grid-template-columns:1fr}}
