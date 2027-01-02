@@ -210,9 +210,21 @@ The width is a bit harder to guess: the correlation is 0.76, where one real read
 
 To be clear, _Pocket TTF Tall_ is _not_ Pocket TTS running in your text editor, but **a small network distilled from Pocket TTS** and which can be expressed as standard glyph replacement rules. **It is silent**, only knows how Anna speaks, and always reads a sentence in the same way.
 
+### PocketPal and Equalizer
+
+I also made two other fonts that work in a text editor following the same principles. [Pocket TTF PocketPal](https://huggingface.co/ameroyer/pocket-ttf/blob/main/fonts/Pocket%20TTF%20-%20PocketPal/PocketTTF-PocketPal.ttf) has the same letter heights as Tall, but it also _colours the vowels_ based on how Pocket TTS would say them, and the [PocketPal](https://github.com/ameroyer/pocketpal) at the end of the text moves its mouth as you type. [Pocket TTF Equalizer](https://huggingface.co/ameroyer/pocket-ttf/blob/main/fonts/Pocket%20TTF%20-%20Equalizer/PocketTTF-equalizer.ttf) keeps normal letters and adds _equalizer lights_ above and below them. The height of the bars scales with the loudness, and the colour corresponds to the same vowel sounds as Pocket TTF PocketPal.
+
+<div class="figure"><img src="/files/pocketttf/PocketTTF-PocketPal.gif" width="996" height="237" loading="lazy" alt="Text being typed in Pocket TTF PocketPal: tall letters with coloured vowels, and a small green character that moves its mouth"><p><b>Figure 12:</b> Typing with Pocket TTF PocketPal.</p></div>
+
+<div class="figure"><img src="/files/pocketttf/PocketTTF-equalizer.gif" width="996" height="267" loading="lazy" alt="Text being typed in Pocket TTF Equalizer: normal letters with rows of coloured lights above and below them"><p><b>Figure 13:</b> Typing with Pocket TTF Equalizer.</p></div>
+
+To choose the colours, I recorded Pocket TTS reading many sentences, detected which vowel it says on each letter, and trained a _decision tree_ to guess this vowel from the nearby letters. I checked the result with the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), which lists how English words are pronounced. On 778 sentences that the tree was not trained on, **92% of the words have the right colours for all their vowels**. I also used this dictionary to train the model that detects the sounds in the recordings.
+
+<div class="figure"><img src="/files/pocketttf/vowels.png" width="1500" height="800" loading="lazy" alt="Chart of the 12 vowel colours: where each vowel is made in the mouth, its phonetic symbols and example words"><p><b>Figure 14:</b> The 12 vowel colours, based on English phonetics.</p></div>
+
 ### Try it
 
-Download [Tall Regular](https://huggingface.co/ameroyer/pocket-ttf/blob/main/PocketTTF-Tall.ttf) and [Tall Bold](https://huggingface.co/ameroyer/pocket-ttf/blob/main/PocketTTF-Tall-Bold.ttf) from Hugging Face, open them, and press _Install_. Then pick _Pocket TTF Tall_ in your text editor. If all the letters have the same height, look for an option called _contextual alternates_. On my Mac, the letters keep the colour of the text: the green you see on this page only shows in some programs, like Chrome.
+Download [Tall Regular](https://huggingface.co/ameroyer/pocket-ttf/blob/main/fonts/Pocket%20TTF%20-%20Tall/PocketTTF-Tall.ttf) and [Tall Bold](https://huggingface.co/ameroyer/pocket-ttf/blob/main/fonts/Pocket%20TTF%20-%20Tall/PocketTTF-Tall-Bold.ttf) from Hugging Face, open them, and press _Install_. Then pick _Pocket TTF Tall_ in your text editor. If all the letters have the same height, look for an option called _contextual alternates_. On my Mac, the letters keep the colour of the text: the green you see on this page only shows in some programs, like Chrome. The [PocketPal](https://huggingface.co/ameroyer/pocket-ttf/blob/main/fonts/Pocket%20TTF%20-%20PocketPal/PocketTTF-PocketPal.ttf) and [Equalizer](https://huggingface.co/ameroyer/pocket-ttf/blob/main/fonts/Pocket%20TTF%20-%20Equalizer/PocketTTF-equalizer.ttf) fonts can be found on Hugging Face too.
 
 
 ## <i class="fas fa-star"></i> Bonus: Pocket TTF for visualizing accents
